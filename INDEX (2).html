@@ -1,0 +1,3182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Póster Académico Interactivo — Universidad de Lima</title>
+  <style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO EJECUTIVO — UNIVERSIDAD DE LIMA (100% AUTOCONTENIDO)
+       ========================================================================== */
+    :root {
+      --ulima-orange: #E86C1F;
+      --ulima-orange-hover: #D45B12;
+      --ulima-orange-soft: #FFF7ED;
+      --ulima-orange-border: #FDBA74;
+      --slate-950: #020617;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --white: #FFFFFF;
+      --emerald-600: #059669;
+      --emerald-500: #10B981;
+      --emerald-50: #ECFDF5;
+      --blue-500: #3B82F6;
+      --red-600: #DC2626;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+      --radius-2xl: 16px;
+      --radius-xl: 12px;
+      --radius-lg: 10px;
+      --radius-md: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--slate-100);
+      color: var(--slate-900);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       1. BARRA SUPERIOR STICKY (CONTROLES DE EXPOSICIÓN)
+       ========================================================================== */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--ulima-orange);
+      color: var(--white);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(2, 6, 23, 0.25);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-brand-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .nav-brand-sub {
+      font-size: 11px;
+      color: #94A3B8;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--ulima-orange);
+      color: var(--white);
+      box-shadow: 0 2px 10px rgba(232, 108, 31, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--ulima-orange-hover);
+    }
+
+    .btn-secondary {
+      background: var(--slate-800);
+      color: var(--slate-200);
+      border-color: var(--slate-700);
+    }
+
+    .btn-secondary:hover {
+      background: var(--slate-700);
+      color: var(--white);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--slate-100);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(232, 108, 31, 0.22);
+      border-color: var(--ulima-orange);
+      color: var(--white);
+    }
+
+    .slide-controls {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--slate-950);
+      padding: 4px 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-700);
+    }
+
+    .slide-controls.visible {
+      display: inline-flex;
+    }
+
+    .slide-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #FDBA74;
+      padding: 0 8px;
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--slate-950);
+      padding: 3px 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-700);
+    }
+
+    .zoom-controls.hidden {
+      display: none;
+    }
+
+    .zoom-level-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FDBA74;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       2. CONTENEDOR PRINCIPAL Y HERO HEADER OSCURO
+       ========================================================================== */
+    body.poster-fit {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--slate-200);
+    }
+
+    body.poster-fit .sticky-nav {
+      padding: 6px 20px;
+      flex-shrink: 0;
+    }
+
+    body.poster-fit .poster-stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background-color: var(--slate-100);
+    }
+
+    body.poster-fit .main-container {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 6px 10px;
+      transform-origin: top center;
+      flex-shrink: 0;
+    }
+
+    .poster-stage {
+      width: 100%;
+    }
+
+    .main-container {
+      max-width: 1840px;
+      margin: 0 auto;
+      padding: 10px 12px 20px;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 65%, #0F172A 100%);
+      color: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: 15px 22px;
+      margin-bottom: 10px;
+      border-left: 6px solid var(--ulima-orange);
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .pill-orange {
+      background: var(--ulima-orange);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .pill-dark {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--slate-200);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-title {
+      font-size: 31px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title .accent {
+      color: var(--ulima-orange);
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 12px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 14.5px;
+      color: #CBD5E1;
+      line-height: 1.36;
+    }
+
+    .hero-meta-grid strong {
+      color: var(--white);
+    }
+
+    .hero-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .hero-kpi {
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-xl);
+      padding: 11px 9px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-kpi:hover {
+      transform: translateY(-2px);
+      border-color: rgba(232, 108, 31, 0.55);
+    }
+
+    .hero-kpi.featured {
+      background: linear-gradient(180deg, rgba(232, 108, 31, 0.22) 0%, rgba(2, 6, 23, 0.7) 100%);
+      border-color: rgba(232, 108, 31, 0.65);
+    }
+
+    .hero-kpi-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94A3B8;
+      margin-bottom: 4px;
+    }
+
+    .hero-kpi-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .hero-kpi-val.orange {
+      color: #FDBA74;
+    }
+
+    .hero-kpi-sub {
+      font-size: 12.8px;
+      color: #CBD5E1;
+      margin-top: 5px;
+      line-height: 1.26;
+    }
+
+    /* ==========================================================================
+       3. GRID DE 3 COLUMNAS DEL PÓSTER ACADÉMICO
+       ========================================================================== */
+    .poster-columns {
+      display: grid;
+      grid-template-columns: 1.08fr 1.56fr 1.32fr;
+      gap: 11px;
+      align-items: stretch;
+    }
+
+    .poster-columns.slide-view {
+      grid-template-columns: 1fr;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .column-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .column-block.slide-hidden {
+      display: none;
+    }
+
+    .panel-card {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      border: 1px solid var(--slate-200);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-md);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .num-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-lg);
+      background: var(--ulima-orange);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(232, 108, 31, 0.3);
+    }
+
+    .panel-title {
+      font-size: 20.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.18;
+    }
+
+    .panel-sub {
+      font-size: 14.2px;
+      color: var(--slate-500);
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ulima-orange);
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       COLUMNA 1: CONTEXTO, BRECHA Y METODOLOGÍA
+       ========================================================================== */
+    .metrics-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .metric-tile {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--slate-900);
+      border-radius: var(--radius-xl);
+      padding: 11px 13px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .metric-tile:hover {
+      background: var(--white);
+      border-color: var(--slate-300);
+      border-left-color: var(--ulima-orange);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-tile .tile-kpi {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+    }
+
+    .metric-tile .tile-desc {
+      display: block;
+      font-size: 15px;
+      color: var(--slate-600);
+      line-height: 1.36;
+      margin-top: 3px;
+    }
+
+    .metric-tile .tile-desc b {
+      color: var(--slate-900);
+      font-weight: 700;
+    }
+
+    .gap-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .gap-card {
+      background: var(--ulima-orange-soft);
+      border: 1px solid #FED7AA;
+      border-top: 3px solid var(--ulima-orange);
+      border-radius: var(--radius-xl);
+      padding: 10px 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .gap-card:hover {
+      background: var(--white);
+      border-color: var(--ulima-orange);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gap-card-title {
+      display: block;
+      font-size: 15.8px;
+      font-weight: 800;
+      color: #9A3412;
+      margin-bottom: 3px;
+      letter-spacing: -0.01em;
+    }
+
+    .gap-card-text {
+      display: block;
+      font-size: 14.8px;
+      line-height: 1.36;
+      color: var(--slate-700);
+    }
+
+    .gap-card-text b {
+      color: var(--slate-900);
+      font-weight: 700;
+    }
+
+    .problem-dark-box {
+      background: var(--slate-900);
+      color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 13px 15px;
+      margin-bottom: 10px;
+    }
+
+    .problem-dark-box .eyebrow {
+      color: #FDBA74;
+      margin-bottom: 5px;
+    }
+
+    .problem-dark-box p {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--slate-100);
+      line-height: 1.4;
+    }
+
+    .obj-sub-divider {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .method-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .method-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 9px 11px;
+    }
+
+    .method-item .m-tag {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ulima-orange);
+    }
+
+    .method-item strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin: 2px 0;
+    }
+
+    .method-item small {
+      display: block;
+      font-size: 13px;
+      color: var(--slate-600);
+      line-height: 1.32;
+    }
+
+    /* ==========================================================================
+       COLUMNA 2: 4 PILARES COMPACTOS + TOOLTIP + DIAGRAMA S-O-R
+       ========================================================================== */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card {
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-200);
+      border-top: 3px solid var(--slate-900);
+      border-radius: var(--radius-xl);
+      padding: 9px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.18s ease;
+    }
+
+    .pillar-card:hover,
+    .pillar-card.active-pillar {
+      border-color: var(--ulima-orange);
+      border-top-color: var(--ulima-orange);
+      background: var(--ulima-orange-soft);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.24;
+    }
+
+    .pillar-cite {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #9A3412;
+      background: var(--white);
+      border: 1px solid #FED7AA;
+      padding: 3px 7px;
+      border-radius: 5px;
+      line-height: 1.24;
+    }
+
+    /* Tooltip flotante al pasar el cursor sobre las 4 teorías */
+    .theory-hover-popover {
+      position: fixed;
+      z-index: 120;
+      width: 350px;
+      max-width: calc(100vw - 24px);
+      background: var(--slate-900);
+      color: var(--white);
+      border: 1.5px solid var(--ulima-orange);
+      border-radius: var(--radius-xl);
+      padding: 13px 15px;
+      box-shadow: 0 18px 36px rgba(2, 6, 23, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .theory-hover-popover.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .theory-hover-popover .th-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #FDBA74;
+      background: rgba(232, 108, 31, 0.22);
+      border: 1px solid rgba(232, 108, 31, 0.5);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .theory-hover-popover .th-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 5px;
+      line-height: 1.25;
+    }
+
+    .theory-hover-popover .th-body {
+      font-size: 12.2px;
+      color: #CBD5E1;
+      line-height: 1.44;
+    }
+
+    /* Diagrama Conceptual Figura 1.2 */
+    .sor-diagram-box {
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hyp-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .hyp-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hyp-pill:hover {
+      border-color: var(--ulima-orange);
+      color: var(--ulima-orange);
+    }
+
+    .hyp-pill.active {
+      background: var(--ulima-orange);
+      border-color: var(--ulima-orange);
+      color: var(--white);
+    }
+
+    .svg-frame {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .sor-box {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .sor-box rect {
+      fill: #FFFFFF;
+      stroke: #0F172A;
+      stroke-width: 1.8;
+      transition: all 0.2s ease;
+    }
+
+    .sor-box:hover rect {
+      stroke: #E86C1F;
+      fill: #FFF7ED;
+    }
+
+    .sor-box.lit rect {
+      fill: #FFF7ED;
+      stroke: #E86C1F;
+      stroke-width: 2.8;
+    }
+
+    .sor-arrow {
+      cursor: pointer;
+    }
+
+    .sor-arrow line {
+      stroke: #0F172A;
+      stroke-width: 1.8;
+      transition: all 0.2s ease;
+    }
+
+    .sor-arrow text {
+      fill: #0F172A;
+      font-weight: 800;
+      transition: all 0.2s ease;
+    }
+
+    .sor-arrow.lit line {
+      stroke: #E86C1F;
+      stroke-width: 2.9;
+    }
+
+    .sor-arrow.lit text {
+      fill: #C2410C;
+    }
+
+    /* Tarjeta Inspectora S-O-R */
+    .detail-card {
+      background: var(--slate-900);
+      color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 12px 15px;
+      border-top: 4px solid var(--ulima-orange);
+    }
+
+    .detail-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .detail-role-badge {
+      background: var(--ulima-orange);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .detail-alpha-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #6EE7B7;
+    }
+
+    .detail-card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .detail-card-desc {
+      font-size: 14px;
+      color: #CBD5E1;
+      line-height: 1.4;
+    }
+
+    .detail-card-footer {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13.5px;
+      color: #FDBA74;
+    }
+
+    /* ==========================================================================
+       COLUMNA 3: PANEL JAMOVI (BARRAS VERTICALES + TABLA)
+       ========================================================================== */
+    .jamovi-panel {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 12px 14px;
+      margin-bottom: 11px;
+    }
+
+    .jamovi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .alpha-chip {
+      background: var(--slate-900);
+      color: #6EE7B7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 6px;
+    }
+
+    .dim-bars-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 10px 11px;
+      margin-bottom: 11px;
+    }
+
+    .dim-bars-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--slate-600);
+      padding-bottom: 7px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .legend-threshold {
+      color: var(--red-600);
+    }
+
+    .vbars-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 6px;
+      padding-top: 4px;
+    }
+
+    .vbars-threshold-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 66.2px;
+      border-top: 2px dashed var(--red-600);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .vbars-threshold-line::after {
+      content: "α = 0.70";
+      position: absolute;
+      right: 4px;
+      top: -15px;
+      background: #FEF2F2;
+      color: var(--red-600);
+      border: 1px solid #FECACA;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .vbar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5px 2px;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      background: var(--slate-50);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .vbar-col:hover {
+      background: var(--ulima-orange-soft);
+      border-color: var(--ulima-orange-border);
+    }
+
+    .vbar-col.selected {
+      background: var(--ulima-orange-soft);
+      border-color: var(--ulima-orange);
+      box-shadow: 0 2px 8px rgba(232, 108, 31, 0.16);
+    }
+
+    .vbar-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 5px;
+    }
+
+    .vbar-col.selected .vbar-val {
+      color: #C2410C;
+    }
+
+    .vbar-track {
+      width: 24px;
+      height: 132px;
+      background: var(--slate-200);
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .vbar-fill {
+      width: 100%;
+      border-radius: 5px;
+      transition: height 0.3s ease;
+    }
+
+    .vbar-name {
+      font-size: 11.4px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-top: 6px;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .vbar-items {
+      font-size: 10.6px;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .jamovi-detail-drawer {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 11px 13px;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .drawer-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .jamovi-table-wrap {
+      max-height: 215px;
+      overflow-y: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      margin-bottom: 10px;
+    }
+
+    table.j-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+
+    table.j-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--slate-900);
+      color: var(--white);
+      text-align: left;
+      padding: 8px 11px;
+      font-size: 12.2px;
+      font-weight: 800;
+      z-index: 1;
+    }
+
+    table.j-table thead th:last-child {
+      text-align: right;
+    }
+
+    table.j-table tbody td {
+      padding: 7px 11px;
+      border-bottom: 1px solid var(--slate-100);
+      color: var(--slate-800);
+    }
+
+    table.j-table tbody td:last-child {
+      text-align: right;
+    }
+
+    table.j-table tbody tr.pilar-row {
+      background: var(--ulima-orange-soft);
+      color: #9A3412;
+    }
+
+    table.j-table tbody tr.pilar-row td {
+      color: #9A3412;
+      font-weight: 700;
+    }
+
+    .oral-insight {
+      background: var(--slate-900);
+      color: var(--slate-200);
+      border-left: 4px solid var(--ulima-orange);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.46;
+    }
+
+    .oral-insight strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #FDBA74;
+      margin-bottom: 4px;
+    }
+
+    /* Brecha Empírica Real (Medias Descriptivas) */
+    .empirical-gap-box {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .empirical-gap-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .empirical-gap-head h3 {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+
+    .empirical-pill {
+      background: rgba(232, 108, 31, 0.25);
+      border: 1px solid var(--ulima-orange);
+      color: #FDBA74;
+      font-size: 11.8px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .empirical-conclusion {
+      margin-top: 7px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      font-size: 13.4px;
+      color: #CBD5E1;
+      line-height: 1.44;
+    }
+
+    .oral-insight strong {
+      display: block;
+      font-size: 11.4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #FDBA74;
+      margin-bottom: 3px;
+    }
+
+    /* Brecha Empírica Real (Medias Descriptivas) */
+    .empirical-gap-box {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 11px 13px;
+      margin-bottom: 8px;
+    }
+
+    .empirical-gap-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .empirical-gap-head h3 {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+
+    .empirical-pill {
+      background: rgba(232, 108, 31, 0.25);
+      border: 1px solid var(--ulima-orange);
+      color: #FDBA74;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .empirical-conclusion {
+      margin-top: 6px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 9px 11px;
+      font-size: 12.4px;
+      color: #CBD5E1;
+      line-height: 1.4;
+    }
+
+    .evidence-box {
+      margin-top: auto;
+    }
+
+    .evidence-toggle-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .evidence-toggle-header:hover {
+      background: var(--ulima-orange-soft);
+      border-color: var(--ulima-orange);
+    }
+
+    .evidence-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .folder-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-lg);
+      background: var(--slate-900);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.16s ease;
+    }
+
+    .evidence-toggle-header:hover .folder-badge {
+      background: var(--ulima-orange);
+    }
+
+    .evidence-toggle-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.25;
+    }
+
+    .evidence-toggle-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .evidence-toggle-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .evidence-count-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #C2410C;
+      background: var(--ulima-orange-soft);
+      border: 1px solid #FED7AA;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .evidence-drawer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .config-links-btn {
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      color: var(--slate-800);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+
+    .config-links-btn:hover {
+      border-color: var(--ulima-orange);
+      color: var(--ulima-orange);
+      background: var(--ulima-orange-soft);
+    }
+
+    .evidence-links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ext-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-900);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .ext-link-btn:hover {
+      border-color: var(--ulima-orange);
+      background: var(--ulima-orange-soft);
+      transform: translateX(2px);
+    }
+
+    .ext-link-btn.configured {
+      border-left: 4px solid var(--emerald-500);
+    }
+
+    .ext-link-btn.pending {
+      border-left: 4px solid var(--ulima-orange);
+    }
+
+    .ext-link-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .ext-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--slate-900);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ext-link-btn:hover .ext-icon {
+      background: var(--ulima-orange);
+    }
+
+    .ext-text-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .ext-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ext-sub {
+      font-size: 10.5px;
+      color: var(--slate-500);
+    }
+
+    .ext-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ext-badge.ready {
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border: 1px solid #A7F3D0;
+    }
+
+    .ext-badge.setup {
+      background: var(--ulima-orange-soft);
+      color: #C2410C;
+      border: 1px solid #FED7AA;
+    }
+
+    /* ==========================================================================
+       4. MODALES (CUESTIONARIO, REFERENCIAS Y CONFIGURADOR DE ENLACES)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--white);
+      width: 100%;
+      max-width: 940px;
+      max-height: 86vh;
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-top: 5px solid var(--ulima-orange);
+    }
+
+    .modal-dialog.compact {
+      max-width: 620px;
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      background: var(--slate-900);
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: var(--white);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--ulima-orange);
+    }
+
+    .modal-content {
+      padding: 20px 22px;
+      overflow-y: auto;
+      font-size: 12.5px;
+      color: var(--slate-800);
+    }
+
+    .q-group {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .q-group h4 {
+      font-size: 13px;
+      font-weight: 800;
+      color: #9A3412;
+      margin-bottom: 8px;
+    }
+
+    .q-group ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .apa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 24px;
+      text-indent: -24px;
+      font-size: 12px;
+      line-height: 1.52;
+    }
+
+    /* Formulario de configuración de enlaces */
+    .url-alert-banner {
+      display: none;
+      background: var(--ulima-orange-soft);
+      border: 1px solid var(--ulima-orange);
+      color: #9A3412;
+      padding: 10px 12px;
+      border-radius: var(--radius-lg);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .url-alert-banner.visible {
+      display: block;
+    }
+
+    .form-field {
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 4px;
+    }
+
+    .form-field input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-family: inherit;
+      color: var(--slate-900);
+      transition: border-color 0.16s ease;
+    }
+
+    .form-field input:focus {
+      outline: none;
+      border-color: var(--ulima-orange);
+    }
+
+    .modal-footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* ==========================================================================
+       5. ADAPTACIÓN RESPONSIVA (SOLO EN MODO EXPOSICIÓN / MÓVIL)
+       ========================================================================== */
+    @media (max-width: 1100px) {
+      body:not(.poster-fit) .hero-header {
+        grid-template-columns: 1fr;
+      }
+      body:not(.poster-fit) .poster-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sticky-nav {
+        padding: 10px 14px;
+      }
+      body:not(.poster-fit) .main-container {
+        padding: 14px;
+      }
+      body:not(.poster-fit) .hero-header {
+        padding: 20px;
+      }
+      body:not(.poster-fit) .hero-kpi-grid,
+      body:not(.poster-fit) .metrics-2x2,
+      body:not(.poster-fit) .gap-grid-2x2,
+      body:not(.poster-fit) .method-list,
+      body:not(.poster-fit) .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+/* ================= REDISEÑO: UNA SOLA PANTALLA ================= */
+.svg-frame svg{width:100%;height:auto}
+.method-strip{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius-2xl);padding:10px 16px;margin-top:12px;box-shadow:var(--shadow-md)}
+.method-strip .strip-label{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ulima-orange);line-height:1.25;flex-shrink:0;width:150px}
+.method-strip .method-list{flex:1;grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.method-strip{flex-direction:column;align-items:flex-start}.method-strip .method-list{grid-template-columns:1fr 1fr;width:100%}}
+body.poster-fit{height:100vh;overflow:hidden;background:#0B1220}
+body.poster-fit .sticky-nav{padding:5px 18px;gap:8px}
+body.poster-fit .nav-brand-title{font-size:12px}
+body.poster-fit .btn{padding:6px 11px;font-size:11.5px}
+body.poster-fit .poster-stage{position:relative;overflow:hidden;display:block;background:linear-gradient(160deg,#EEF2F7,#E2E8F0)}
+body.poster-fit .main-container{position:absolute;left:0;top:0;transform-origin:0 0;margin:0!important;padding:12px 14px;display:flex;flex-direction:column;gap:10px;max-width:none}
+body.poster-fit .method-strip{margin-top:0;padding:7px 16px;flex-shrink:0}
+body.poster-fit .method-strip .method-list{gap:10px}
+body.poster-fit .method-item{padding:5px 11px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+body.poster-fit .method-item .m-tag{grid-column:1/3;font-size:10.5px}
+body.poster-fit .method-item strong{font-size:14px;margin:0;grid-column:1/3}
+body.poster-fit .method-item small{font-size:12.3px;line-height:1.25;grid-column:1/3}
+/* hero 3 columnas */
+body.poster-fit .hero-header{margin:0;padding:11px 20px;grid-template-columns:1.6fr .95fr 1.15fr;grid-template-rows:auto 1fr;column-gap:22px;row-gap:5px;flex-shrink:0;align-items:center}
+body.poster-fit .hero-header>div:first-child{display:contents}
+body.poster-fit .hero-pills{grid-column:1;grid-row:1;margin:0}
+body.poster-fit .hero-title{grid-column:1;grid-row:2;font-size:25px;line-height:1.14;margin:0}
+body.poster-fit .hero-meta-grid{grid-column:2;grid-row:1/3;grid-template-columns:1fr;gap:6px;border-top:none;border-left:1px solid rgba(255,255,255,.14);padding:0 0 0 18px;font-size:13.5px;line-height:1.32}
+body.poster-fit .hero-kpi-grid{grid-column:3;grid-row:1/3;gap:8px}
+body.poster-fit .pill-orange,body.poster-fit .pill-dark{font-size:11.5px;padding:3px 10px}
+body.poster-fit .hero-kpi{padding:8px 6px}
+body.poster-fit .hero-kpi-label{font-size:11px;margin-bottom:2px}
+body.poster-fit .hero-kpi-val{font-size:25px}
+body.poster-fit .hero-kpi-sub{font-size:12px;margin-top:3px;line-height:1.22}
+body.poster-fit .poster-columns{flex:1;min-height:0;grid-template-columns:1.22fr 1.44fr 1.09fr;gap:10px;align-items:stretch}
+body.poster-fit .column-block{min-height:0;display:flex}
+body.poster-fit .panel-card{flex:1;min-height:0;height:auto;padding:11px 14px;justify-content:flex-start;overflow:hidden}
+body.poster-fit .panel-header{padding-bottom:6px;margin-bottom:7px;flex-shrink:0}
+body.poster-fit .num-badge{width:32px;height:32px;font-size:14px}
+body.poster-fit .panel-title{font-size:19px}
+body.poster-fit .panel-sub{font-size:13px}
+body.poster-fit .eyebrow{font-size:12px;letter-spacing:.025em;margin-bottom:4px}
+/* col 1 */
+body.poster-fit .metrics-2x2,body.poster-fit .gap-grid-2x2{gap:7px;margin-bottom:7px}
+body.poster-fit .metric-tile{padding:7px 10px}
+body.poster-fit .metric-tile .tile-kpi{font-size:16px;white-space:nowrap}
+body.poster-fit .metric-tile .tile-desc{font-size:12.6px;line-height:1.26;margin-top:1px}
+body.poster-fit .gap-card{padding:7px 10px}
+body.poster-fit .gap-card-title{font-size:14.3px;margin-bottom:1px}
+body.poster-fit .gap-card-text{font-size:12.6px;line-height:1.26}
+body.poster-fit .problem-dark-box{padding:9px 12px;margin-bottom:0;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+body.poster-fit .problem-dark-box .eyebrow{letter-spacing:.02em}
+body.poster-fit .problem-dark-box p{font-size:12.6px;line-height:1.3}
+body.poster-fit .obj-sub-divider{margin-top:6px;padding-top:6px}
+/* col 2 */
+body.poster-fit .pillars-grid{gap:7px;margin-bottom:6px;flex-shrink:0}
+body.poster-fit .pillar-card{padding:6px 9px;justify-content:flex-start}
+body.poster-fit .pillar-name{font-size:13.5px;line-height:1.2}
+body.poster-fit .pillar-cite{display:none}
+body.poster-fit .sor-diagram-box{flex:1;min-height:0;margin-bottom:7px;padding:6px 8px;background:linear-gradient(180deg,#F8FAFC,#fff)}
+body.poster-fit .hyp-bar{flex-wrap:nowrap;gap:5px;margin-bottom:2px;flex-shrink:0}
+body.poster-fit .hyp-pill{font-size:13px;padding:3px 10px;white-space:nowrap}
+body.poster-fit .svg-frame{flex:1;min-height:0;padding:0;border:none;background:transparent}
+body.poster-fit .svg-frame svg{width:100%;height:100%}
+body.poster-fit .sor-box rect{stroke-width:2.2}
+body.poster-fit .sor-arrow line{stroke-width:2.4}
+body.poster-fit .sor-arrow text{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+body.poster-fit .detail-card{flex-shrink:0;height:200px;padding:8px 15px;overflow:hidden}
+body.poster-fit .detail-card-head{margin-bottom:2px}
+body.poster-fit .detail-role-badge{font-size:11.5px}
+body.poster-fit .detail-alpha-tag{font-size:12.5px}
+body.poster-fit .detail-card-title{font-size:17.5px;margin-bottom:2px;line-height:1.2}
+body.poster-fit .detail-card-desc{font-size:13.6px;line-height:1.3}
+body.poster-fit .detail-card-footer{font-size:12.5px;margin-top:4px;padding-top:4px;line-height:1.28}
+/* col 3 */
+body.poster-fit .jamovi-panel{flex:1;min-height:0;display:flex;flex-direction:column;margin-bottom:7px;padding:8px 10px}
+body.poster-fit .jamovi-top{margin-bottom:5px;flex-shrink:0}
+body.poster-fit .jamovi-top .eyebrow{font-size:12px}
+body.poster-fit .alpha-chip{font-size:11.5px;padding:3px 9px}
+body.poster-fit .dim-bars-card{padding:6px 8px;margin-bottom:6px;flex-shrink:0}
+body.poster-fit .dim-bars-legend{font-size:11.5px;padding-bottom:4px;margin-bottom:5px}
+body.poster-fit .vbars-stage{gap:4px;padding-top:0}
+body.poster-fit .vbar-col{padding:3px 1px}
+body.poster-fit .vbar-track{width:22px;height:62px}
+body.poster-fit .vbar-val{font-size:12px;margin-bottom:3px}
+body.poster-fit .vbar-name{font-size:11.5px;margin-top:3px}
+body.poster-fit .vbar-items{font-size:10.5px}
+body.poster-fit .jamovi-detail-drawer{flex:1;min-height:0;display:flex;flex-direction:column;padding:7px 10px}
+body.poster-fit .drawer-head{margin-bottom:5px;flex-shrink:0}
+body.poster-fit .drawer-title{font-size:13px}
+body.poster-fit .jamovi-table-wrap{flex:1;min-height:92px;max-height:none;margin-bottom:6px}
+body.poster-fit table.j-table{font-size:12.5px}
+body.poster-fit table.j-table thead th{padding:4px 9px;font-size:11px}
+body.poster-fit table.j-table tbody td{padding:3px 9px}
+body.poster-fit .oral-insight{flex-shrink:0;padding:6px 10px;font-size:12px;line-height:1.3}
+body.poster-fit .oral-insight strong{font-size:10.5px;margin-bottom:1px}
+body.poster-fit .empirical-gap-box{flex-shrink:0;padding:8px 12px;margin-bottom:7px}
+body.poster-fit .empirical-gap-head{margin-bottom:3px}
+body.poster-fit .empirical-gap-head h3{font-size:12px}
+body.poster-fit .empirical-pill{font-size:10.5px}
+body.poster-fit .empirical-conclusion{font-size:11.8px;line-height:1.28;padding:6px 10px;margin-top:3px}
+body.poster-fit .evidence-box{flex-shrink:0;margin-top:0}
+body.poster-fit .evidence-toggle-header{padding:7px 12px}
+body.poster-fit .folder-badge{width:30px;height:30px}
+body.poster-fit .evidence-toggle-title{font-size:13.3px}
+body.poster-fit .evidence-toggle-sub{font-size:11.3px}
+.theory-hover-popover{width:380px}
+.theory-hover-popover .th-title{font-size:15px}.theory-hover-popover .th-body{font-size:13.5px}.theory-hover-popover .th-tag{font-size:11px}
+
+
+.findings-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.finding-card{background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 11px}
+.finding-title{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:#FDBA74;margin-bottom:3px}
+.finding-num{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:5px;background:var(--ulima-orange);color:#fff;font-size:11.5px;flex-shrink:0}
+.finding-card p{font-size:12.2px;line-height:1.3;color:#CBD5E1}
+.finding-card p b{color:#fff}
+@media (max-width:640px){.findings-grid{grid-template-columns:1fr}}
+body.poster-fit .findings-box .empirical-gap-head h3{font-size:12.5px}
+body.poster-fit .vbar-track{height:52px}
+body.poster-fit .jamovi-table-wrap{min-height:58px}
+body.poster-fit .finding-card{padding:6px 10px}
+body.poster-fit .finding-card p{font-size:12px;line-height:1.27}
+.modal-dialog.compact .modal-content{max-height:70vh}
+</style>
+</head>
+<body class="poster-fit">
+
+  <!-- ========================================================================
+       1. BARRA SUPERIOR STICKY DE NAVEGACIÓN Y PRESENTACIÓN
+       ======================================================================== -->
+  <header class="sticky-nav">
+    <div class="nav-brand">
+      <!-- Estrella institucional de 8 puntas Universidad de Lima (SVG inline) -->
+      <svg width="34" height="34" viewBox="0 0 100 100" aria-label="Logo Universidad de Lima">
+        <polygon points="50,2 62,22 50,38 38,22" fill="#E86C1F"/>
+        <polygon points="84,16 78,39 59,41 62,22" fill="#E86C1F"/>
+        <polygon points="98,50 78,62 62,50 78,38" fill="#E86C1F"/>
+        <polygon points="84,84 61,78 59,59 78,62" fill="#E86C1F"/>
+        <polygon points="50,98 38,78 50,62 62,78" fill="#E86C1F"/>
+        <polygon points="16,84 22,61 41,59 38,78" fill="#E86C1F"/>
+        <polygon points="2,50 22,38 38,50 22,62" fill="#E86C1F"/>
+        <polygon points="16,16 39,22 41,41 22,38" fill="#E86C1F"/>
+      </svg>
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">Seminario 1 • Póster Académico Interactivo</span>
+        <span class="nav-brand-sub">Universidad de Lima • Facultad de Ciencias Empresariales y Económicas</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button id="btnFullPoster" class="btn btn-primary" onclick="switchViewMode('poster')">
+        Vista Póster Completo
+      </button>
+      <div id="posterZoomControls" class="zoom-controls" title="Zoom de lectura en Vista Póster Completo">
+        <button class="btn btn-secondary" style="padding:4px 8px;" onclick="adjustPosterZoom(-0.15)">−</button>
+        <span id="zoomLevelLabel" class="zoom-level-label">Ajuste</span>
+        <button class="btn btn-secondary" style="padding:4px 8px;" onclick="adjustPosterZoom(0.15)">+</button>
+        <button class="btn btn-ghost" style="padding:4px 8px; font-size:11px;" onclick="resetPosterZoom()">Encajar</button>
+      </div>
+      <button id="btnSlideView" class="btn btn-secondary" onclick="switchViewMode('slides')">
+        Modo Exposición (1 a 1)
+      </button>
+
+      <div id="slideNavGroup" class="slide-controls">
+        <button class="btn btn-secondary" style="padding:4px 9px;" onclick="stepSlide(-1)">◀ Anterior</button>
+        <span id="slideStatus" class="slide-badge">Bloque 1 / 3</span>
+        <button class="btn btn-primary" style="padding:4px 9px;" onclick="stepSlide(1)">Siguiente ▶</button>
+      </div>
+
+      <button class="btn btn-ghost" onclick="openModal('modalQuestionnaire')">
+        Instrumento (P1–P27)
+      </button>
+      <button class="btn btn-ghost" onclick="openModal('modalReferences')">
+        Referencias APA 7ma Ed.
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. CONTENEDOR PRINCIPAL DEL PÓSTER
+       ======================================================================== -->
+  <div id="posterStage" class="poster-stage">
+  <main id="posterCanvas" class="main-container">
+
+    <!-- HERO HEADER OSCURO A ANCHO COMPLETO -->
+    <section class="hero-header">
+      <div>
+        <div class="hero-pills">
+          <span class="pill-orange">UNIVERSIDAD DE LIMA</span>
+          <span class="pill-dark">Facultad de Ciencias Empresariales y Económicas</span>
+          <span class="pill-dark">Carrera de Administración</span>
+        </div>
+
+        <h1 class="hero-title">
+          ¿Quién genera más credibilidad? <span class="accent">El rol del influencer deportivo y el vínculo parasocial</span> en la intención de compra de la generación Z según el género
+        </h1>
+
+        <div class="hero-meta-grid">
+          <div>
+            <strong>Autores:</strong><br/>
+            • Pantaleon Robles, Jhennyfer Rosmery (20223836)<br/>
+            • Juarez Hermoza, Sergio Manuel (20201086)
+          </div>
+          <div>
+            <strong>Docente:</strong> Rafael Alejandro Fernandez Concha<br/>
+            <strong>Curso:</strong> Seminario 1 • Lima - Perú, Noviembre 2026
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 TARJETAS KPI COMPACTAS EN EL HERO -->
+      <div class="hero-kpi-grid">
+        <div class="hero-kpi">
+          <span class="hero-kpi-label">Muestra</span>
+          <span class="hero-kpi-val">n = 62</span>
+          <span class="hero-kpi-sub">Gen Z Lima • Seguidores de influencers deportivos</span>
+        </div>
+        <div class="hero-kpi">
+          <span class="hero-kpi-label">Instrumento</span>
+          <span class="hero-kpi-val">α = 0.959</span>
+          <span class="hero-kpi-sub">29 ítems validados (27 Likert + 2 nominales)</span>
+        </div>
+        <div class="hero-kpi featured">
+          <span class="hero-kpi-label">Paradoja Empírica</span>
+          <span class="hero-kpi-val orange">3.91 vs 2.51</span>
+          <span class="hero-kpi-sub">Actitud favorable vs. baja intención de compra</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. GRID DE 3 COLUMNAS DEL PÓSTER CIENTÍFICO
+         ====================================================================== -->
+    <div id="posterColumns" class="poster-columns">
+
+      <!-- ====================================================================
+           COLUMNA 1 — BLOQUE 01: CONTEXTO, BRECHA Y METODOLOGÍA
+           ==================================================================== -->
+      <section id="colBlock-0" class="column-block">
+        <article class="panel-card">
+          <div class="panel-header">
+            <span class="num-badge">01</span>
+            <div>
+              <h2 class="panel-title">Contexto, Brecha y Metodología</h2>
+              <p class="panel-sub">Panorama 2025–2026, vacío literario y diseño empírico</p>
+            </div>
+          </div>
+
+          <span class="eyebrow">1.1 Contexto Global: Influencers, Confianza y Autenticidad</span>
+          <div class="metrics-2x2">
+            <div class="metric-tile">
+              <span class="tile-kpi">US$ 32,550 M</span>
+              <span class="tile-desc">Valor del mercado global de influencer marketing en 2025; el <b>87.49%</b> planea aumentar su inversión en creadores en 2026 (IMH, 2026).</span>
+            </div>
+            <div class="metric-tile">
+              <span class="tile-kpi">41% vs. 20% Confianza</span>
+              <span class="tile-desc">Influye más lo dicho por personas <b>no pagadas</b> (41%) frente a publicidad propia (20%); <b>29%</b> confía gracias a creadores (Edelman, 2026).</span>
+            </div>
+            <div class="metric-tile">
+              <span class="tile-kpi">37% Prueba por Creador</span>
+              <span class="tile-desc">De los seguidores probó un <b>producto por primera vez</b> gracias a la recomendación de un creador en los últimos 6 meses (Edelman, 2026).</span>
+            </div>
+            <div class="metric-tile">
+              <span class="tile-kpi">98% Crisis Autenticidad</span>
+              <span class="tile-desc">De anuncios de influencers investigados en 2025 requirió ajustes y el <b>76%</b> incumplió normas de divulgación (ASCI, 2025).</span>
+            </div>
+          </div>
+
+          <span class="eyebrow">1.2 Brecha Literaria y Contexto Nacional</span>
+          <div class="gap-grid-2x2">
+            <div class="gap-card">
+              <span class="gap-card-title">Vacío en el Sector Deportivo</span>
+              <span class="gap-card-text">La literatura se ha centrado en moda y belleza; los influencers deportivos están poco explorados (De Araujo et al., 2024).</span>
+            </div>
+            <div class="gap-card">
+              <span class="gap-card-title">Evidencia Mixta por Género</span>
+              <span class="gap-card-text">El efecto moderador del género del influencer no es concluyente (Durau et al., 2024 vs. Behnoosh et al., 2023).</span>
+            </div>
+            <div class="gap-card">
+              <span class="gap-card-title">Crisis de Autenticidad</span>
+              <span class="gap-card-text">El <b>98%</b> de anuncios requirió ajustes: urge evaluar la autenticidad (ASCI, 2025).</span>
+            </div>
+            <div class="gap-card">
+              <span class="gap-card-title">Vacío Empírico en Perú</span>
+              <span class="gap-card-text">Sin estudios locales S–O–R + vínculo parasocial en Gen Z (<b>97%</b> uso internet, INEI 2025; <b>18.7M</b> compradores online, CAPECE 2025).</span>
+            </div>
+          </div>
+
+          <div class="problem-dark-box">
+            <span class="eyebrow">1.3 Pregunta y Objetivo General de Investigación</span>
+            <p>
+              <strong>Problema:</strong> ¿Cómo influye la <strong>credibilidad de la fuente</strong> del influencer deportivo en la <strong>intención de compra basada en recomendaciones</strong>, mediante la <strong>confianza afectiva</strong>, la <strong>actitud hacia el influencer</strong> y la <strong>autenticidad percibida</strong>, tomando en cuenta el rol moderador de la <strong>relación parasocial</strong> y de la interacción entre el <strong>género del influencer y del consumidor</strong>?
+            </p>
+            <p class="obj-sub-divider">
+              <strong>Objetivo General:</strong> Determinar el efecto de la credibilidad de la fuente del influencer deportivo en la intención de compra basada en recomendaciones, mediado por la confianza afectiva, la actitud hacia el influencer y la autenticidad percibida, y moderado por la relación parasocial y por la interacción entre el género del influencer y del consumidor.
+            </p>
+          </div>
+
+          </article>
+      </section>
+
+      <!-- ====================================================================
+           COLUMNA 2 — BLOQUE 02: MARCO TEÓRICO INTEGRADO Y MODELO S-O-R
+           ==================================================================== -->
+      <section id="colBlock-1" class="column-block">
+        <article class="panel-card">
+          <div class="panel-header">
+            <span class="num-badge">02</span>
+            <div>
+              <h2 class="panel-title">Marco Teórico Integrado y Modelo Conceptual S–O–R</h2>
+              <p class="panel-sub">Fundamentación teórica y modelo estructural propuesto (Figura 1.2)</p>
+            </div>
+          </div>
+
+          <!-- PARTE A: 4 PILARES TEÓRICOS COMPACTOS (TOOLTIP AL PASAR CURSOR) -->
+          <span class="eyebrow">Parte A: Articulación de los 4 Pilares Teóricos</span>
+          <div class="pillars-grid">
+            <div class="pillar-card"
+                 data-theory-id="sor"
+                 onmouseenter="showTheoryPopover(event, 'sor')"
+                 onmousemove="moveTheoryPopover(event)"
+                 onmouseleave="hideTheoryPopover()"
+                 onclick="selectTheoryCard(this, 'all')">
+              <div class="pillar-name">1. Modelo Estímulo–Organismo–Respuesta (S–O–R)</div>
+              <span class="pillar-cite">Woodworth, 1929; Mehrabian &amp; Russell, 1974; Luarn et al., 2025</span>
+            </div>
+
+            <div class="pillar-card"
+                 data-theory-id="cred"
+                 onmouseenter="showTheoryPopover(event, 'cred')"
+                 onmousemove="moveTheoryPopover(event)"
+                 onmouseleave="hideTheoryPopover()"
+                 onclick="selectTheoryCard(this, 'cred')">
+              <div class="pillar-name">2. Modelo de Credibilidad de la Fuente</div>
+              <span class="pillar-cite">Ohanian, 1990; Djafarova &amp; Trofimenko, 2019; Luarn et al., 2025</span>
+            </div>
+
+            <div class="pillar-card"
+                 data-theory-id="rps"
+                 onmouseenter="showTheoryPopover(event, 'rps')"
+                 onmousemove="moveTheoryPopover(event)"
+                 onmouseleave="hideTheoryPopover()"
+                 onclick="selectTheoryCard(this, 'rps')">
+              <div class="pillar-name">3. Teoría de la Relación Parasocial</div>
+              <span class="pillar-cite">Horton &amp; Wohl, 1956; Bi &amp; Zhang, 2022; Yuan &amp; Lou, 2020</span>
+            </div>
+
+            <div class="pillar-card"
+                 data-theory-id="trust"
+                 onmouseenter="showTheoryPopover(event, 'trust')"
+                 onmousemove="moveTheoryPopover(event)"
+                 onmouseleave="hideTheoryPopover()"
+                 onclick="selectTheoryCard(this, 'trust')">
+              <div class="pillar-name">4. Teoría de la Transferencia de Confianza</div>
+              <span class="pillar-cite">Gong et al., 2020; Chatterjee et al., 2026</span>
+            </div>
+          </div>
+
+          <!-- PARTE B: FIGURA 1.2 — MARCO CONCEPTUAL MODIFICADO (MODELO S-O-R) -->
+          <span class="eyebrow">Parte B: Figura 1.2 — Marco Conceptual Modificado</span>
+          <div class="sor-diagram-box">
+            <div class="hyp-bar">
+              <button class="hyp-pill active" data-target="all" onclick="highlightSor('all')">Vista Completa</button>
+              <button class="hyp-pill" data-target="H1" onclick="highlightSor('H1')">H1</button>
+              <button class="hyp-pill" data-target="H2" onclick="highlightSor('H2')">H2</button>
+              <button class="hyp-pill" data-target="H3" onclick="highlightSor('H3')">H3</button>
+              <button class="hyp-pill" data-target="H4" onclick="highlightSor('H4')">H4</button>
+              <button class="hyp-pill" data-target="H5" onclick="highlightSor('H5')">H5</button>
+              <button class="hyp-pill" data-target="H6" onclick="highlightSor('H6')">H6</button>
+              <button class="hyp-pill" data-target="H7" onclick="highlightSor('H7')">H7 (a,b,c)</button>
+              <button class="hyp-pill" data-target="H8" onclick="highlightSor('H8')">H8 (a,b,c)</button>
+            </div>
+
+            <div class="svg-frame">
+              <!-- DIAGRAMA SVG EXACTO DE LA FIGURA 1.2 (AMPLIADO Y NÍTIDO) -->
+              <svg id="figura12Svg" viewBox="0 0 880 456" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block" role="img" aria-label="Figura 1.2 Marco Conceptual Modificado Modelo S-O-R">
+<defs><marker id="headBlack" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F172A"/></marker><marker id="headOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#E86C1F"/></marker></defs>
+<rect x="4" y="76" width="192" height="242" rx="10" fill="#FFF7ED" fill-opacity=".6" stroke="#E86C1F" stroke-width="2.6" stroke-dasharray="4,5"/>
+<text x="100.0" y="106" text-anchor="middle" font-size="25" font-weight="800" fill="#E86C1F">Estímulo (S)</text>
+<rect x="284" y="76" width="320" height="242" rx="10" fill="#FFF7ED" fill-opacity=".6" stroke="#E86C1F" stroke-width="2.6" stroke-dasharray="4,5"/>
+<text x="444.0" y="106" text-anchor="middle" font-size="25" font-weight="800" fill="#E86C1F">Organismo (O)</text>
+<rect x="682" y="76" width="194" height="242" rx="10" fill="#FFF7ED" fill-opacity=".6" stroke="#E86C1F" stroke-width="2.6" stroke-dasharray="4,5"/>
+<text x="779.0" y="106" text-anchor="middle" font-size="25" font-weight="800" fill="#E86C1F">Respuesta (R)</text>
+<rect x="296" y="114" width="296" height="196" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+<g id="arrow-H1" class="sor-arrow" onclick="highlightSor('H1')"><line x1="186" y1="210" x2="304" y2="147" marker-end="url(#headBlack)"/><text x="272" y="158" text-anchor="middle" font-size="21">H1</text></g>
+<g id="arrow-H2" class="sor-arrow" onclick="highlightSor('H2')"><line x1="186" y1="210" x2="304" y2="207" marker-end="url(#headBlack)"/><text x="272" y="198" text-anchor="middle" font-size="21">H2</text></g>
+<g id="arrow-H3" class="sor-arrow" onclick="highlightSor('H3')"><line x1="186" y1="210" x2="304" y2="272" marker-end="url(#headBlack)"/><text x="272" y="272" text-anchor="middle" font-size="21">H3</text></g>
+<g id="arrow-H4" class="sor-arrow" onclick="highlightSor('H4')"><line x1="594" y1="147" x2="698" y2="182" marker-end="url(#headBlack)"/><text x="640" y="150" text-anchor="middle" font-size="21">H4</text></g>
+<g id="arrow-H5" class="sor-arrow" onclick="highlightSor('H5')"><line x1="594" y1="207" x2="698" y2="210" marker-end="url(#headBlack)"/><text x="640" y="198" text-anchor="middle" font-size="21">H5</text></g>
+<g id="arrow-H6" class="sor-arrow" onclick="highlightSor('H6')"><line x1="594" y1="272" x2="698" y2="238" marker-end="url(#headBlack)"/><text x="640" y="284" text-anchor="middle" font-size="21">H6</text></g>
+<g id="arrow-H7" class="sor-arrow" onclick="highlightSor('H7')"><line x1="240" y1="48" x2="240" y2="174" stroke-dasharray="6,5" marker-end="url(#headBlack)"/><text x="252" y="68" text-anchor="start" font-size="21">H7 (a,b,c)</text></g>
+<g id="arrow-H8" class="sor-arrow" onclick="highlightSor('H8')"><line x1="240" y1="352" x2="240" y2="246" stroke-dasharray="6,5" marker-end="url(#headBlack)"/><text x="252" y="338" text-anchor="start" font-size="21">H8 (a,b,c)</text></g>
+<g id="box-cred" class="sor-box" onclick="highlightSor('cred')"><rect x="14" y="164" width="172" height="92" rx="6"/><text x="100.0" y="205.0" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#0F172A">Credibilidad</text><text x="100.0" y="230.0" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#0F172A">de la fuente</text></g>
+<g id="box-trust" class="sor-box" onclick="highlightSor('trust')"><rect x="306" y="122" width="276" height="50" rx="6"/><text x="444.0" y="154.1" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#0F172A">Confianza afectiva</text></g>
+<g id="box-att" class="sor-box" onclick="highlightSor('att')"><rect x="306" y="182" width="276" height="50" rx="6"/><text x="444.0" y="213.8" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#0F172A">Actitud hacia el influencer</text></g>
+<g id="box-auth" class="sor-box" onclick="highlightSor('auth')"><rect x="306" y="242" width="276" height="60" rx="6"/><text x="444.0" y="267.4" text-anchor="middle" font-family="Georgia, serif" font-size="19.5" font-weight="700" fill="#0F172A">Autenticidad percibida</text><text x="444.0" y="289.9" text-anchor="middle" font-family="Georgia, serif" font-size="19.5" font-weight="700" fill="#0F172A">del Influencer deportivo</text></g>
+<g id="box-pi" class="sor-box" onclick="highlightSor('pi')"><rect x="698" y="148" width="168" height="124" rx="6"/><text x="782.0" y="183.5" text-anchor="middle" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#0F172A">Intención de</text><text x="782.0" y="205.5" text-anchor="middle" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#0F172A">compra basada</text><text x="782.0" y="227.5" text-anchor="middle" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#0F172A">en recomen-</text><text x="782.0" y="249.5" text-anchor="middle" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#0F172A">daciones</text></g>
+<g id="box-rps" class="sor-box" onclick="highlightSor('rps')"><rect x="120" y="4" width="240" height="44" rx="6"/><text x="240.0" y="33.5" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#0F172A">Relación Parasocial</text></g>
+<g id="box-gen" class="sor-box" onclick="highlightSor('gen')"><rect x="105" y="352" width="270" height="100" rx="6"/><text x="240.0" y="385.5" text-anchor="middle" font-family="Georgia, serif" font-size="20.5" font-weight="700" fill="#0F172A">Género del influencer</text><text x="240.0" y="409.0" text-anchor="middle" font-family="Georgia, serif" font-size="20.5" font-weight="700" fill="#0F172A">×</text><text x="240.0" y="432.5" text-anchor="middle" font-family="Georgia, serif" font-size="20.5" font-weight="700" fill="#0F172A">Género del consumidor</text></g>
+</svg>
+            </div>
+          </div>
+
+          <!-- INSPECTOR DEL MODELO S-O-R DEBAJO DEL SVG -->
+          <div class="detail-card">
+            <div class="detail-card-head">
+              <span id="dcRoleBadge" class="detail-role-badge">Síntesis del Modelo S–O–R</span>
+              <span id="dcAlphaTag" class="detail-alpha-tag">α Global = 0.959 • 29 Ítems • 8 Hipótesis</span>
+            </div>
+            <h3 id="dcTitle" class="detail-card-title">Arquitectura Causal y Moderada del Estudio</h3>
+            <p id="dcDesc" class="detail-card-desc">
+              Integra el estímulo de credibilidad de la fuente (experticia, confiabilidad y similitud) con tres mecanismos mediadores internos del consumidor (confianza afectiva, actitud hacia el influencer y autenticidad percibida) para explicar la intención de compra basada en recomendaciones, moderada por la relación parasocial (H7) y la interacción de género (H8).
+            </p>
+            <div id="dcFooter" class="detail-card-footer">
+              <strong>Adaptación conceptual:</strong> Luarn et al. (2025), De Araujo et al. (2024, 2026), Chatterjee et al. (2026), Dowell et al. (2015) y Durau et al. (2024).
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ====================================================================
+           COLUMNA 3 — BLOQUE 03: RESULTADOS DE JAMOVI, BRECHA Y EVIDENCIAS
+           ==================================================================== -->
+      <section id="colBlock-2" class="column-block">
+        <article class="panel-card">
+          <div class="panel-header">
+            <span class="num-badge">03</span>
+            <div>
+              <h2 class="panel-title">Resultados Reales de Jamovi, Brecha y Evidencias</h2>
+              <p class="panel-sub">Fiabilidad psicométrica (Anexo 4), medias descriptivas (n = 62) y anexos</p>
+            </div>
+          </div>
+
+          <!-- PANEL A: EXPLORADOR DE FIABILIDAD (ANEXO 4, TABLAS 1–14) -->
+          <div class="jamovi-panel">
+            <div class="jamovi-top">
+              <span class="eyebrow" style="margin:0;">Panel A: Fiabilidad por Escala y Dimensión (Jamovi)</span>
+              <span class="alpha-chip">Umbral: α ≥ 0.70</span>
+            </div>
+
+            <!-- BARRAS HORIZONTALES LIMPIAS -->
+            <div class="dim-bars-card">
+              <div class="dim-bars-legend">
+                <span>Constructo / Dimensión (Ítems)</span>
+                <span class="legend-threshold">┊ Línea roja = α 0.70</span>
+                <span>Alfa (α)</span>
+              </div>
+              <div id="dimBarsList" class="dim-rows-list"></div>
+            </div>
+
+            <!-- TABLA INFERIOR CON ÍTEMS Y ALFA SI SE DESCARTA -->
+            <div class="jamovi-detail-drawer">
+              <div class="drawer-head">
+                <span id="drawerTitle" class="drawer-title">Tablas 1 y 2 • Escala Global (29 ítems)</span>
+                <span id="drawerAlphaChip" class="alpha-chip">α = 0.959</span>
+              </div>
+
+              <div class="jamovi-table-wrap">
+                <table class="j-table">
+                  <thead>
+                    <tr>
+                      <th>Ítem</th>
+                      <th>Enunciado / Indicador del Instrumento</th>
+                      <th>α si descarta</th>
+                    </tr>
+                  </thead>
+                  <tbody id="jTableBody"></tbody>
+                </table>
+              </div>
+
+              <div class="oral-insight">
+                <strong>Interpretación Psicométrica para Sustentación:</strong>
+                <span id="jOralText"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL B: HALLAZGOS EMPÍRICOS CLAVE DEL PILOTO -->
+          <div class="empirical-gap-box findings-box">
+            <div class="empirical-gap-head">
+              <h3>Panel B: Hallazgos Empíricos Clave del Piloto</h3>
+              <span class="empirical-pill">Base Forms · n = 62</span>
+            </div>
+            <div class="findings-grid"><div class="finding-card"><div class="finding-title"><span class="finding-num">1</span>Admiración vs. Compra</div><p><b>&gt;80%</b> en niveles 4–5 en Experticia (P1–P3) y Actitud (P18–P20), pero Intención de Compra (P21–P22) cae a 2–3: valida mediadoras del Organismo (O).</p></div><div class="finding-card"><div class="finding-title"><span class="finding-num">2</span>Efecto Aspiracional (P8)</div><p>Alta experticia pero baja similitud de estilo de vida (<b>P8</b>): en deporte la influencia nace de admirar la disciplina del atleta, no de imitarlo.</p></div><div class="finding-card"><div class="finding-title"><span class="finding-num">3</span>Confianza Intuitiva (P17)</div><p>Baja apertura bidireccional (<b>P13–P14</b>) frente a alta confianza instintiva (<b>P17</b>): respalda transferencia de confianza por observación continua.</p></div><div class="finding-card"><div class="finding-title"><span class="finding-num">4</span>Cruce por Género (H8)</div><p>Hombres siguen mayormente atletas varones; mujeres siguen ambos géneros con distinta identificación (<b>P7–P9</b>), justificando contrastar H8(a,b,c).</p></div></div>
+          </div>
+
+          <!-- PANEL C: EVIDENCIAS Y ANEXOS (ABRE VENTANA FLOTANTE SIN DESPLAZAR EL PÓSTER) -->
+          <div id="evidenceAccordion" class="evidence-box">
+            <button type="button"
+                    class="evidence-toggle-header"
+                    onclick="openEvidenceFloatingModal()">
+              <div class="evidence-toggle-left">
+                <span class="folder-badge" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <span class="evidence-toggle-title">Evidencias y Anexos del Estudio (6 archivos)</span>
+                  <span class="evidence-toggle-sub">3 Validaciones de Expertos • Base de Datos • Google Forms • Evidencias</span>
+                </div>
+              </div>
+              <div class="evidence-toggle-right">
+                <span id="evidenceStatusPill" class="evidence-count-pill">Abrir ventana ↗</span>
+              </div>
+            </button>
+          </div>
+        </article>
+      </section>
+
+    </div>
+
+    <section id="methodStrip" class="method-strip"><span class="strip-label">1.4 Ficha Metodológica<br/>y Validación</span>
+          <div class="method-list">
+            <div class="method-item">
+              <span class="m-tag">Diseño y Enfoque</span>
+              <strong>Cuantitativo Explicativo</strong>
+              <small>No experimental, de corte transversal (Modelo S–O–R).</small>
+            </div>
+            <div class="method-item">
+              <span class="m-tag">Población y Muestra</span>
+              <strong>n = 62 Gen Z (Lima)</strong>
+              <small>Seguidores de influencers deportivos en IG, TikTok, FB y X.</small>
+            </div>
+            <div class="method-item">
+              <span class="m-tag">Instrumento</span>
+              <strong>29 Ítems (α = 0.959)</strong>
+              <small>27 ítems Likert (1–5) + 2 ítems nominales de género.</small>
+            </div>
+            <div class="method-item">
+              <span class="m-tag">Juicio de 3 Expertos</span>
+              <strong>Aplicable tras mejoras</strong>
+              <small>Validado por V. Cazorla, M. Marrufo y P. Arana (Nov. 2026).</small>
+            </div>
+          </div>
+        </section>
+  </main>
+  </div>
+
+  <!-- TOOLTIP FLOTANTE PARA LAS 4 TEORÍAS AL PASAR EL CURSOR -->
+  <div id="theoryHoverPopover" class="theory-hover-popover" role="tooltip">
+    <span id="thTag" class="th-tag">Fundamento Teórico</span>
+    <span id="thTitle" class="th-title"></span>
+    <p id="thBody" class="th-body"></p>
+  </div>
+
+  <!-- VENTANA FLOTANTE (MODAL) DE EVIDENCIAS Y ANEXOS DEL ESTUDIO -->
+  <div id="modalEvidenceFloating" class="modal-overlay" onclick="backdropClose(event, 'modalEvidenceFloating')">
+    <div class="modal-dialog compact">
+      <div class="modal-header">
+        <h3>Evidencias y Anexos del Estudio (6 Archivos)</h3>
+        <button class="modal-close-btn" onclick="closeModal('modalEvidenceFloating')">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="evidence-drawer-toolbar">
+          <span class="eyebrow" style="margin:0;">Documentos y respaldos del estudio</span>
+          <button type="button" class="config-links-btn" onclick="openConfigModal()">
+            ⚙ Configurar Links
+          </button>
+        </div>
+        <div id="evidenceLinksContainer" class="evidence-links-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: CUESTIONARIO COMPLETO (P1–P27 + GÉNERO)
+       ======================================================================== -->
+  <div id="modalQuestionnaire" class="modal-overlay" onclick="backdropClose(event, 'modalQuestionnaire')">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Anexo 3: Cuestionario Estructurado Validado (29 Ítems)</h3>
+        <button class="modal-close-btn" onclick="closeModal('modalQuestionnaire')">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="q-group">
+          <h4>3. Confianza Afectiva (Mediadora — 5 ítems • α = 0.849 • Chatterjee et al., 2026; Dowell et al., 2015)</h4>
+          <ul>
+            <li><strong>P1 (Experticia):</strong> El influencer deportivo posee conocimientos de la actividad deportiva que practica y comparte.</li>
+            <li><strong>P2 (Experticia):</strong> El influencer deportivo tiene experiencia sobre el deporte que practica y comunica.</li>
+            <li><strong>P3 (Experticia):</strong> El influencer deportivo es hábil en su disciplina.</li>
+            <li><strong>P4 (Confiabilidad — Ítem pilar):</strong> El influencer deportivo es confiable.</li>
+            <li><strong>P5 (Confiabilidad):</strong> El influencer deportivo es honesto con su audiencia.</li>
+            <li><strong>P6 (Confiabilidad):</strong> El influencer deportivo se muestra tal cual como es y no pretende ser perfecto.</li>
+            <li><strong>P7 (Similitud):</strong> El influencer deportivo tiene un pensamiento similar al mío.</li>
+            <li><strong>P8 (Similitud):</strong> El estilo de vida del influencer deportivo es igual al mío.</li>
+            <li><strong>P9 (Similitud):</strong> Me identifico con el estilo de vida o gustos del influencer deportivo.</li>
+          </ul>
+        </div>
+
+        <div class="q-group">
+          <h4>2. Autenticidad Percibida del Influencer Deportivo (Mediadora — 3 ítems • α = 0.761 • De Araujo et al., 2024)</h4>
+          <ul>
+            <li><strong>P10:</strong> El influencer deportivo tiene una verdadera pasión por su actividad.</li>
+            <li><strong>P11:</strong> El influencer deportivo hace todo lo posible por compartir sus experiencias.</li>
+            <li><strong>P12 (Ítem pilar):</strong> Considero al influencer auténtico.</li>
+          </ul>
+        </div>
+
+        <div class="q-group">
+          <h4>3. Confianza Afectiva (Mediadora — 5 ítems • α = 0.849, ω = 0.853 • Chatterjee et al., 2026; Dowell et al., 2015)</h4>
+          <ul>
+            <li><strong>P13:</strong> Siento que puedo compartir libremente ideas, sentimientos y esperanzas con este influencer deportivo.</li>
+            <li><strong>P14:</strong> Siento que puedo hablar de mis dificultades y el influencer deportivo me escucharía libremente.</li>
+            <li><strong>P15:</strong> Sentiría una sensación de pérdida si este influencer deportivo dejara de crear contenido.</li>
+            <li><strong>P16:</strong> Si compartiera un problema con el influencer deportivo, me respondería de forma constructiva y comprensiva.</li>
+            <li><strong>P17 (Ítem pilar):</strong> Mi instinto me dice que podría confiar en él.</li>
+          </ul>
+        </div>
+
+        <div class="q-group">
+          <h4>4. Actitud hacia el Influencer (Mediadora — 3 ítems • α = 0.830 • De Araujo et al., 2026)</h4>
+          <ul>
+            <li><strong>P18:</strong> Tengo una actitud favorable hacia el influencer deportivo.</li>
+            <li><strong>P19 (Ítem pilar):</strong> Mi opinión sobre este influencer deportivo es buena.</li>
+            <li><strong>P20:</strong> Me gusta este influencer deportivo.</li>
+          </ul>
+        </div>
+
+        <div class="q-group">
+          <h4>5. Intención de Compra basada en Recomendaciones (VD — 2 ítems • α = 0.745 • De Araujo et al., 2026)</h4>
+          <ul>
+            <li><strong>P21 (Ítem pilar):</strong> Si tuviera la oportunidad, consideraría comprar un producto recomendado por este influencer deportivo.</li>
+            <li><strong>P22:</strong> Es probable que compre un producto recomendado por este influencer deportivo en un futuro próximo.</li>
+          </ul>
+        </div>
+
+        <div class="q-group">
+          <h4>6. Relación Parasocial y Género (Moderadoras — 5 ítems α = 0.838 + 2 nominales • Luarn et al., 2025; Durau et al., 2024)</h4>
+          <ul>
+            <li><strong>P23–P27 (Relación Parasocial):</strong> Espero con ansias ver su contenido (P23); Lo vería en otra red/canal (P24); <strong>Cuando veo al influencer deportivo, siento que soy parte de su grupo (P25 — pilar)</strong>; Me gustaría conocerlo en persona (P26); Siento cercanía con el influencer como si fuera un amigo (P27).</li>
+            <li><strong>Género del Influencer y Género del Consumidor:</strong> 2 preguntas nominales (1 = Hombre, 2 = Mujer).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: REFERENCIAS BIBLIOGRÁFICAS (APA 7MA EDICIÓN)
+       ======================================================================== -->
+  <div id="modalReferences" class="modal-overlay" onclick="backdropClose(event, 'modalReferences')">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Referencias Bibliográficas (APA 7ma Edición)</h3>
+        <button class="modal-close-btn" onclick="closeModal('modalReferences')">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="apa-list">
+          <p>Advertising Standards Council of India. (2025). <em>ASCI Half-Yearly Complaints Report 2025–26 (April–September 2025)</em>.</p>
+          <p>AlFarraj, O., Alalwan, A. A., Obeidat, Z. M., Baabdullah, A., Aldmour, R., &amp; Al-Haddad, S. (2021). Examining the impact of influencers’ credibility dimensions: attractiveness, trustworthiness and expertise on the purchase intention in the aesthetic dermatology industry. <em>Review of International Business and Strategy</em>, 31(3), 355–374.</p>
+          <p>Ao, L., Bansal, R., Pruthi, N., &amp; Khaskheli, M. B. (2023). Impact of Social Media Influencers on Customer Engagement and Purchase Intention: A Meta-Analysis. <em>Sustainability</em>, 15(3), 2744.</p>
+          <p>Audrezet, A., De Kerviler, G., &amp; Moulard, J. G. (2020). Authenticity under threat: When social media influencers need to go beyond self-presentation. <em>Journal of Business Research</em>, 117, 557–569.</p>
+          <p>Barari, M., Eisend, M., &amp; Jain, S. P. (2026). A meta-analysis of the effectiveness of social media influencers: Mechanisms and moderation. <em>Journal of the Academy of Marketing Science</em>, 54, 28–48.</p>
+          <p>Behnoosh, S., Dickson, G., &amp; Naylor, M. (2023). Endorsement and promoting sport and physical activity to young people: exploring gender and the career status of athlete endorsers. <em>Managing Sport and Leisure</em>, 31(1), 42–60.</p>
+          <p>Cámara Peruana de Comercio Electrónico [CAPECE]. (2025). <em>Observatorio Ecommerce Perú 2024–2025</em>.</p>
+          <p>Chatterjee, R. S., Hosen, M., Hameed, I., &amp; Rehman, H. M. (2026). Trust transference and cognitive affective trust dichotomy in TikTok short-form videos: The moderating role of source homophily. <em>Journal of Innovation &amp; Knowledge</em>, 12, 100890.</p>
+          <p>De Araujo, S. V. I., Kamath, G. B., Pai, R. R., &amp; Dhaigude, A. S. (2024). Consumer mimicry of sports influencers on social media: a study on how influencers’ traits influence consumer buying behaviors. <em>Cogent Business &amp; Management</em>, 11(1), 2432539.</p>
+          <p>Dowell, D., Morrison, M., &amp; Heffernan, T. (2015). The changing importance of affective trust and cognitive trust across the relationship lifecycle. <em>Industrial Marketing Management</em>, 44, 119–130.</p>
+          <p>Durau, J., Diehl, S., &amp; Terlutter, R. (2024). Working (out) with fitness influencers – benefits for the fitness influencer, user health, and the endorsed brand: Key factors and the role of gender and brand familiarity. <em>Digital Health</em>, 10.</p>
+          <p>Edelman. (2026). <em>2026 Edelman Trust Barometer: Trust and brands – Top 10 findings</em>.</p>
+          <p>IAB Perú &amp; PwC. (2025). <em>Informe de Inversión en Publicidad Digital en Perú 2024</em>.</p>
+          <p>Influencer Marketing Hub. (2026). <em>Influencer Marketing Benchmark Report 2026</em>.</p>
+          <p>Instituto Nacional de Estadística e Informática [INEI]. (2025). <em>Estadísticas de las Tecnologías de Información y Comunicación en los Hogares</em>.</p>
+          <p>Luarn, P., Chen, C. C., &amp; Chiu, Y. P. (2025). Fashion influencers’ credibility on Instagram: the stimulus–organism–response (SOR) perspective. <em>Journal of Strategic Marketing</em>, 33(2), 191–204.</p>
+          <p>McCroskey, J. C., Richmond, V. P., &amp; Daly, J. A. (1975). The development of a measure of perceived homophily in interpersonal communication. <em>Human Communication Research</em>, 1(4), 323–332.</p>
+          <p>Ohanian, R. (1990). Construction and Validation of a Scale to Measure Celebrity Endorsers’ Perceived Expertise, Trustworthiness, and Attractiveness. <em>Journal of Advertising</em>, 19(3), 39–52.</p>
+          <p>Singer, M., Callendar, C., &amp; Kantilal, S. (2025). Generational perspectives of sports figure authenticity: how age shapes fan perceptions of sports influencers in social media. <em>Online Media and Global Communication</em>, 4(3), 523–553.</p>
+          <p>Zeng, H., &amp; Lin, C. A. (2025). Consumer Evaluation of Virtual vs. Human Influencers via Source Credibility, Perceived Social Similarity, and Consumption Motivation. <em>Journal of Theoretical and Applied Electronic Commerce Research</em>, 20(3), 168.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: CONFIGURADOR RÁPIDO DE ENLACES DE EVIDENCIAS Y ANEXOS
+       ======================================================================== -->
+  <div id="modalConfigLinks" class="modal-overlay" onclick="backdropClose(event, 'modalConfigLinks')">
+    <div class="modal-dialog compact">
+      <div class="modal-header">
+        <h3>Configurar Enlaces de Evidencias (Google Drive / Forms)</h3>
+        <button class="modal-close-btn" onclick="closeModal('modalConfigLinks')">✕</button>
+      </div>
+      <div class="modal-content">
+        <div id="urlAlertBanner" class="url-alert-banner"></div>
+        <p style="font-size:12px; color:var(--slate-600); margin-bottom:14px;">
+          Pega los enlaces públicos (Google Drive, PDF o Google Forms) para cada anexo. Se guardan automáticamente mientras escribes (puedes pegarlos con o sin https://). Cada botón abrirá el documento en una nueva pestaña.
+        </p>
+
+        <form id="evidenceUrlsForm" onsubmit="saveEvidenceUrls(event)">
+          <div class="form-field">
+            <label for="url_exp1">1. Validación Experto 1: Valeria Cazorla (@eldiariodeunarunner)</label>
+            <input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="url_exp1" placeholder="https://drive.google.com/file/d/..." />
+          </div>
+          <div class="form-field">
+            <label for="url_exp2">2. Validación Experto 2: Marco Antonio Marrufo Cadenillas</label>
+            <input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="url_exp2" placeholder="https://drive.google.com/file/d/..." />
+          </div>
+          <div class="form-field">
+            <label for="url_exp3">3. Validación Experto 3: Pierre Michel Arana Sifuentes</label>
+            <input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="url_exp3" placeholder="https://drive.google.com/file/d/..." />
+          </div>
+          <div class="form-field">
+            <label for="url_db">4. Base de Datos de la Encuesta (Excel / Jamovi • n = 62)</label>
+            <input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="url_db" placeholder="https://docs.google.com/spreadsheets/d/..." />
+          </div>
+          <div class="form-field">
+            <label for="url_forms">5. Cuestionario Google Forms (Instrumento Online • 29 ítems)</label>
+            <input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="url_forms" placeholder="https://docs.google.com/forms/d/..." />
+          </div>
+          <div class="form-field">
+            <label for="url_evid">6. Evidencias (carpeta o documento)</label>
+            <input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="url_evid" placeholder="https://drive.google.com/drive/folders/..." />
+          </div>
+
+          <div id="saveStatus" style="font-size:12px;font-weight:700;color:#059669;min-height:16px;margin-top:2px;"></div>
+          <div class="modal-footer-actions" style="justify-content: space-between; flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" onclick="exportPosterWithLinks()" title="Descarga el archivo HTML con tus enlaces ya guardados dentro del código">
+              ⬇ Descargar HTML con Links
+            </button>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-secondary" onclick="closeModal('modalConfigLinks')">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Guardar y Cerrar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT INTERACTIVO (100% AUTOCONTENIDO)
+       ======================================================================== -->
+  <script>
+    // ========================================================================
+    // 3. EVIDENCIAS Y ANEXOS (ENLACES EN NUEVA PESTAÑA + MEMORIA + EXPORTACIÓN)
+    // ========================================================================
+    const STORAGE_KEY_URLS = 'ulima_poster_evidence_urls_v1';
+
+    // Enlaces embebidos directamente en el archivo (se actualizan al exportar)
+    const EMBEDDED_EVIDENCE_URLS = {
+      exp1: 'https://docs.google.com/document/d/1J6lWG87XQzQj1lpHdNuemhoNss7Jdhf8/edit?usp=drive_link',
+      exp2: '',
+      exp3: '',
+      db: '',
+      forms: '',
+      evid: ''
+    };
+
+    // Estado activo en memoria RAM (funciona incluso si el iframe bloquea localStorage)
+    let activeEvidenceUrls = { ...EMBEDDED_EVIDENCE_URLS };
+    let pendingTargetKey = null;
+
+    const evidenceItems = [
+      {
+        key: 'exp1',
+        code: 'E1',
+        title: 'Validación Experto 1: Valeria Cazorla (@eldiariodeunarunner)',
+        sub: 'Certificado de validez de contenido • 01/11/2026'
+      },
+      {
+        key: 'exp2',
+        code: 'E2',
+        title: 'Validación Experto 2: Marco Antonio Marrufo Cadenillas',
+        sub: 'Certificado de validez de contenido • 02/11/2026'
+      },
+      {
+        key: 'exp3',
+        code: 'E3',
+        title: 'Validación Experto 3: Pierre Michel Arana Sifuentes',
+        sub: 'Certificado de validez de contenido • 10/11/2026'
+      },
+      {
+        key: 'db',
+        code: 'BD',
+        title: 'Base de Datos de la Encuesta (Excel / Jamovi • n = 62)',
+        sub: 'Matriz depurada y análisis psicométrico en Jamovi'
+      },
+      {
+        key: 'forms',
+        code: 'GF',
+        title: 'Cuestionario Google Forms (Instrumento Online • 29 ítems)',
+        sub: 'Encuesta autoadministrada aplicada a la Generación Z'
+      },
+      {
+        key: 'evid',
+        code: 'EV',
+        title: 'Evidencias',
+        sub: 'Carpeta o documento con evidencias del estudio'
+      }
+    ];
+
+    function readStoredUrls() {
+      try { if (window.localStorage) { const raw = localStorage.getItem(STORAGE_KEY_URLS); if (raw) return JSON.parse(raw); } } catch (e) {}
+      try { if (window.name && window.name.indexOf('ULIMA_URLS=') === 0) return JSON.parse(window.name.slice(11)); } catch (e) {}
+      return null;
+    }
+
+    function persistUrls() {
+      const json = JSON.stringify(activeEvidenceUrls);
+      let ok = false;
+      try { if (window.localStorage) { localStorage.setItem(STORAGE_KEY_URLS, json); ok = localStorage.getItem(STORAGE_KEY_URLS) === json; } } catch (e) {}
+      try { window.name = 'ULIMA_URLS=' + json; } catch (e) {}
+      return ok;
+    }
+
+    function setSaveStatus(ok) {
+      const el = document.getElementById('saveStatus');
+      if (!el) return;
+      el.style.color = ok ? '#059669' : '#C2410C';
+      el.textContent = ok ? '✓ Guardado automáticamente' : '⚠ Tu navegador no permite guardar aquí: usa «Descargar HTML con Links»';
+    }
+
+    function initSavedEvidenceUrls() {
+      const parsed = readStoredUrls();
+      if (parsed) {
+        evidenceItems.forEach(item => {
+          if (parsed[item.key]) activeEvidenceUrls[item.key] = normalizeUrl(parsed[item.key]);
+        });
+      }
+      let t = null;
+      evidenceItems.forEach(item => {
+        const input = document.getElementById('url_' + item.key);
+        if (!input) return;
+        const commit = () => {
+          activeEvidenceUrls = { ...collectFormUrls() };
+          setSaveStatus(persistUrls());
+          renderEvidenceButtons();
+        };
+        input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(commit, 350); });
+        input.addEventListener('change', commit);
+        input.addEventListener('blur', commit);
+      });
+    }
+
+    function getSavedEvidenceUrls() {
+      return activeEvidenceUrls;
+    }
+
+    function normalizeUrl(rawUrl) {
+      const clean = (rawUrl || '').trim();
+      if (!clean) return '';
+      if (!/^https?:\/\//i.test(clean)) {
+        return 'https://' + clean;
+      }
+      return clean;
+    }
+
+    function openEvidenceFloatingModal() {
+      renderEvidenceButtons();
+      openModal('modalEvidenceFloating');
+    }
+
+    function renderEvidenceButtons() {
+      const container = document.getElementById('evidenceLinksContainer');
+      const urls = getSavedEvidenceUrls();
+
+      container.innerHTML = evidenceItems.map(item => {
+        const href = normalizeUrl(urls[item.key]);
+        const isReady = href.length > 0;
+        return `
+          <a href="${isReady ? href : '#'}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="ext-link-btn ${isReady ? 'configured' : 'pending'}"
+             onclick="return handleEvidenceClick(event, '${item.key}')">
+            <div class="ext-link-info">
+              <span class="ext-icon">${item.code}</span>
+              <div class="ext-text-wrap">
+                <span class="ext-title">${item.title}</span>
+                <span class="ext-sub">${isReady ? href : item.sub}</span>
+              </div>
+            </div>
+            <span class="ext-badge ${isReady ? 'ready' : 'setup'}">
+              ${isReady ? 'Abrir ↗' : 'Falta link'}
+            </span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function handleEvidenceClick(event, key) {
+      const urls = getSavedEvidenceUrls();
+      const href = normalizeUrl(urls[key]);
+      if (!href) {
+        event.preventDefault();
+        const item = evidenceItems.find(i => i.key === key);
+        openConfigModal(item ? item.title : 'este documento', key);
+        return false;
+      }
+      return true;
+    }
+
+    function openConfigModal(missingTitle, focusKey) {
+      pendingTargetKey = focusKey || null;
+      const urls = getSavedEvidenceUrls();
+      evidenceItems.forEach(item => {
+        const input = document.getElementById('url_' + item.key);
+        if (input) input.value = urls[item.key] || '';
+      });
+
+      const alertBanner = document.getElementById('urlAlertBanner');
+      if (missingTitle) {
+        alertBanner.textContent = `⚠ Aún no has configurado el enlace para "${missingTitle}". Pégalo aquí abajo y al guardar se abrirá automáticamente en una nueva pestaña.`;
+        alertBanner.classList.add('visible');
+      } else {
+        alertBanner.classList.remove('visible');
+      }
+
+      openModal('modalConfigLinks');
+      setSaveStatus(persistUrls());
+      if (focusKey) {
+        setTimeout(() => {
+          const el = document.getElementById('url_' + focusKey);
+          if (el) el.focus();
+        }, 60);
+      }
+    }
+
+    function collectFormUrls() {
+      const updated = {};
+      evidenceItems.forEach(item => {
+        const input = document.getElementById('url_' + item.key);
+        updated[item.key] = normalizeUrl(input ? input.value : '');
+      });
+      return updated;
+    }
+
+    function saveEvidenceUrls(event) {
+      event.preventDefault();
+      activeEvidenceUrls = { ...collectFormUrls() };
+      setSaveStatus(persistUrls());
+
+      renderEvidenceButtons();
+      closeModal('modalConfigLinks');
+      openModal('modalEvidenceFloating');
+
+      if (pendingTargetKey && activeEvidenceUrls[pendingTargetKey]) {
+        const urlToOpen = activeEvidenceUrls[pendingTargetKey];
+        pendingTargetKey = null;
+        window.open(urlToOpen, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function exportPosterWithLinks() {
+      const updated = collectFormUrls();
+      activeEvidenceUrls = { ...updated };
+      renderEvidenceButtons();
+
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace(
+        /const EMBEDDED_EVIDENCE_URLS = \{[\s\S]*?\};/,
+        `const EMBEDDED_EVIDENCE_URLS = ${JSON.stringify(activeEvidenceUrls, null, 6)};`
+      );
+
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'poster_investigacion_ulima_con_enlaces.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ========================================================================
+    // 1. CATÁLOGO INTERACTIVO DEL MODELO S-O-R (FIGURA 1.2)
+    // ========================================================================
+    const sorCatalog = {
+      all: {
+        role: "Síntesis del Modelo S–O–R",
+        alpha: "α Global = 0.959 • 29 Ítems • 8 Hipótesis",
+        title: "Arquitectura Causal y Moderada del Estudio",
+        desc: "Integra el estímulo de credibilidad de la fuente (experticia, confiabilidad y similitud) con tres mecanismos mediadores internos del consumidor (confianza afectiva, actitud hacia el influencer y autenticidad percibida) para explicar la intención de compra basada en recomendaciones, moderada por la relación parasocial (H7) y la interacción de género (H8).",
+        footer: "Luarn et al. (2025), De Araujo et al. (2024, 2026), Chatterjee et al. (2026), Dowell et al. (2015) y Durau et al. (2024)."
+      },
+      cred: {
+        role: "Estímulo (S) • Variable Independiente",
+        alpha: "α = 0.874 • 9 Ítems (P1–P9)",
+        title: "Credibilidad de la Fuente (Experticia, Confiabilidad y Similitud)",
+        desc: "Percepción sobre los conocimientos y habilidades deportivas (Experticia, P1–P3), honestidad y transparencia (Confiabilidad, P4–P6) e identificación de valores/estilo de vida (Similitud, P7–P9) del influencer deportivo.",
+        footer: "Ítem pilar: P4 ('Es confiable', α cae a 0.847 si se descarta). Media más alta en Experticia (4.16)."
+      },
+      trust: {
+        role: "Organismo (O) • Variable Mediadora 1",
+        alpha: "α = 0.849 • 5 Ítems (P13–P17)",
+        title: "Confianza Afectiva",
+        desc: "Vínculo de seguridad emocional, apertura e intuición que el seguidor desarrolla hacia el influencer deportivo (Teoría de la Transferencia de Confianza), reduciendo la percepción de riesgo ante sus recomendaciones.",
+        footer: "Ítem pilar: P17 ('Mi instinto me dice que podría confiar en él', α baja a 0.802 sin este ítem)."
+      },
+      att: {
+        role: "Organismo (O) • Variable Mediadora 2",
+        alpha: "α = 0.830 • 3 Ítems (P18–P20)",
+        title: "Actitud hacia el Influencer Deportivo",
+        desc: "Evaluación global favorable o desfavorable hacia el deportista creada tras procesar sus atributos, operando como puente cognitivo-afectivo entre el estímulo y la conducta.",
+        footer: "Media alta (3.91 / 5.0), pero en la muestra peruana resulta necesaria mas no suficiente para detonar compra."
+      },
+      auth: {
+        role: "Organismo (O) • Variable Mediadora 3",
+        alpha: "α = 0.761 • 3 Ítems (P10–P12)",
+        title: "Autenticidad Percibida del Influencer Deportivo",
+        desc: "Percepción de pasión genuina por su disciplina deportiva y esfuerzo real por compartir experiencias más allá del contenido meramente publicitario.",
+        footer: "Ítem pilar: P12 ('Considero al influencer auténtico', α cae a 0.597 si se elimina)."
+      },
+      pi: {
+        role: "Respuesta (R) • Variable Dependiente",
+        alpha: "α = 0.745 • 2 Ítems (P21–P22)",
+        title: "Intención de Compra basada en Recomendaciones",
+        desc: "Disposición y probabilidad futura del consumidor de la Generación Z para adquirir productos o servicios recomendados por el influencer deportivo.",
+        footer: "Media más baja del estudio (2.51 / 5.0), evidenciando la brecha entre admiración y conversión."
+      },
+      rps: {
+        role: "Moderadora 1 • H7 (a, b, c)",
+        alpha: "α = 0.838 • 5 Ítems (P23–P27)",
+        title: "Relación Parasocial",
+        desc: "Vínculo socioemocional unilateral e ilusorio de cercanía amistosa y pertenencia grupal forjado mediante la exposición continua en redes sociales, amplificando el efecto de la credibilidad sobre el organismo.",
+        footer: "Ítem pilar: P25 ('Siento que soy parte de su grupo', α cae a 0.776 sin este ítem)."
+      },
+      gen: {
+        role: "Moderadora 2 • H8 (a, b, c)",
+        alpha: "2 Ítems Nominales (1 = Hombre, 2 = Mujer)",
+        title: "Interacción Género del Influencer × Género del Consumidor",
+        desc: "Evalúa si la congruencia o diferencia entre el género del influencer deportivo y el del seguidor Gen Z condiciona la transferencia de credibilidad hacia confianza afectiva, actitud y autenticidad.",
+        footer: "Adaptado de Durau et al. (2024) para contrastar evidencia previa mixta en el contexto peruano."
+      },
+      H1: {
+        role: "Hipótesis H1 • Ruta S → O",
+        alpha: "Credibilidad → Confianza Afectiva",
+        title: "H1: La credibilidad de la fuente influye positivamente en la confianza afectiva",
+        desc: "Los atributos de experticia, confiabilidad y similitud del deportista se transfieren hacia un estado emocional de seguridad y apertura en el seguidor (Chatterjee et al., 2026).",
+        footer: "Conecta Credibilidad de la fuente (α = 0.874) con Confianza afectiva (α = 0.849)."
+      },
+      H2: {
+        role: "Hipótesis H2 • Ruta S → O",
+        alpha: "Credibilidad → Actitud hacia el Influencer",
+        title: "H2: La credibilidad de la fuente influye positivamente en la actitud hacia el influencer",
+        desc: "Los seguidores procesan la competencia y honestidad del deportista generando una predisposición evaluativa favorable hacia su figura (De Araujo et al., 2024).",
+        footer: "Conecta Credibilidad de la fuente (α = 0.874) con Actitud hacia el influencer (α = 0.830)."
+      },
+      H3: {
+        role: "Hipótesis H3 • Ruta S → O",
+        alpha: "Credibilidad → Autenticidad Percibida",
+        title: "H3: La credibilidad de la fuente influye positivamente en la autenticidad percibida",
+        desc: "Cuando el deportista demuestra dominio real y transparencia sin fingir perfección, la audiencia percibe que su pasión y recomendaciones son genuinas (Audrezet et al., 2020).",
+        footer: "Conecta Credibilidad de la fuente (α = 0.874) con Autenticidad percibida (α = 0.761)."
+      },
+      H4: {
+        role: "Hipótesis H4 • Ruta O → R",
+        alpha: "Confianza Afectiva → Intención de Compra",
+        title: "H4: La confianza afectiva influye positivamente en la intención de compra",
+        desc: "El lazo emocional y la seguridad intuitiva hacia el influencer reducen el riesgo percibido de compra online y fomentan la aceptación de sus recomendaciones.",
+        footer: "Conecta Confianza afectiva (α = 0.849) con Intención de compra (α = 0.745)."
+      },
+      H5: {
+        role: "Hipótesis H5 • Ruta O → R",
+        alpha: "Actitud → Intención de Compra",
+        title: "H5: La actitud hacia el influencer influye positivamente en la intención de compra",
+        desc: "Una actitud favorable funciona como atajo heurístico que facilita trasladar la valoración positiva del deportista hacia los productos que recomienda.",
+        footer: "Conecta Actitud (Media 3.91) con Intención de compra (Media 2.51)."
+      },
+      H6: {
+        role: "Hipótesis H6 • Ruta O → R",
+        alpha: "Autenticidad Percibida → Intención de Compra",
+        title: "H6: La autenticidad percibida influye positivamente en la intención de compra",
+        desc: "La percepción de que el influencer comparte experiencias reales y no actúa solo como vitrina publicitaria impulsa la imitación y disposición de compra.",
+        footer: "Conecta Autenticidad percibida (α = 0.761) con Intención de compra (α = 0.745)."
+      },
+      H7: {
+        role: "Hipótesis H7 (a, b, c) • Moderación",
+        alpha: "Moderadora: Relación Parasocial (α = 0.838)",
+        title: "H7 (a,b,c): La relación parasocial modera el efecto de la credibilidad sobre el organismo",
+        desc: "Un mayor sentido de cercanía amistosa y pertenencia a la comunidad del deportista amplifica el impacto de su credibilidad sobre la confianza afectiva (H7a), actitud (H7b) y autenticidad (H7c).",
+        footer: "Basado en el modelo S–O–R moderado de Luarn et al. (2025)."
+      },
+      H8: {
+        role: "Hipótesis H8 (a, b, c) • Moderación",
+        alpha: "Moderadora: Género Influencer × Consumidor",
+        title: "H8 (a,b,c): La interacción de género modera el efecto de la credibilidad sobre el organismo",
+        desc: "Analiza si la coincidencia o diferencia entre el género del influencer deportivo y el género del consumidor Gen Z modifica la intensidad de H1 (H8a), H2 (H8b) y H3 (H8c).",
+        footer: "Basado en Durau et al. (2024) y el debate empírico con Behnoosh et al. (2023) y Zeng & Lin (2025)."
+      }
+    };
+
+    const sorHighlightMap = {
+      all:   { boxes: [], arrows: [] },
+      cred:  { boxes: ['cred', 'trust', 'att', 'auth'], arrows: ['H1', 'H2', 'H3'] },
+      trust: { boxes: ['cred', 'trust', 'pi'], arrows: ['H1', 'H4'] },
+      att:   { boxes: ['cred', 'att', 'pi'], arrows: ['H2', 'H5'] },
+      auth:  { boxes: ['cred', 'auth', 'pi'], arrows: ['H3', 'H6'] },
+      pi:    { boxes: ['trust', 'att', 'auth', 'pi'], arrows: ['H4', 'H5', 'H6'] },
+      rps:   { boxes: ['rps', 'cred', 'trust', 'att', 'auth'], arrows: ['H7', 'H1', 'H2', 'H3'] },
+      gen:   { boxes: ['gen', 'cred', 'trust', 'att', 'auth'], arrows: ['H8', 'H1', 'H2', 'H3'] },
+      H1:    { boxes: ['cred', 'trust'], arrows: ['H1'] },
+      H2:    { boxes: ['cred', 'att'], arrows: ['H2'] },
+      H3:    { boxes: ['cred', 'auth'], arrows: ['H3'] },
+      H4:    { boxes: ['trust', 'pi'], arrows: ['H4'] },
+      H5:    { boxes: ['att', 'pi'], arrows: ['H5'] },
+      H6:    { boxes: ['auth', 'pi'], arrows: ['H6'] },
+      H7:    { boxes: ['rps', 'cred', 'trust', 'att', 'auth'], arrows: ['H7', 'H1', 'H2', 'H3'] },
+      H8:    { boxes: ['gen', 'cred', 'trust', 'att', 'auth'], arrows: ['H8', 'H1', 'H2', 'H3'] }
+    };
+
+    function highlightSor(key) {
+      document.querySelectorAll('.sor-box').forEach(b => b.classList.remove('lit'));
+      document.querySelectorAll('.sor-arrow').forEach(a => {
+        a.classList.remove('lit');
+        const line = a.querySelector('line');
+        if (line) line.setAttribute('marker-end', 'url(#headBlack)');
+      });
+
+      const mapping = sorHighlightMap[key] || { boxes: [], arrows: [] };
+      mapping.boxes.forEach(id => {
+        const el = document.getElementById('box-' + id);
+        if (el) el.classList.add('lit');
+      });
+      mapping.arrows.forEach(id => {
+        const el = document.getElementById('arrow-' + id);
+        if (el) {
+          el.classList.add('lit');
+          const line = el.querySelector('line');
+          if (line) line.setAttribute('marker-end', 'url(#headOrange)');
+        }
+      });
+
+      document.querySelectorAll('.hyp-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === key);
+      });
+
+      const info = sorCatalog[key] || sorCatalog.all;
+      document.getElementById('dcRoleBadge').textContent = info.role;
+      document.getElementById('dcAlphaTag').textContent = info.alpha;
+      document.getElementById('dcTitle').textContent = info.title;
+      document.getElementById('dcDesc').textContent = info.desc;
+      document.getElementById('dcFooter').innerHTML = `<strong>Detalle del estudio:</strong> ${info.footer}`;
+    }
+
+    const theoryDefinitions = {
+      sor: {
+        tag: "Teoría Base • Marco Estructural",
+        title: "1. Modelo Estímulo–Organismo–Respuesta (S–O–R)",
+        body: "Postula que los estímulos ambientales del emisor (S) no generan una compra directa, sino que primero transforman los estados internos cognitivos y afectivos del consumidor (O), condicionando finalmente su respuesta conductual de acercamiento (R) (Woodworth, 1929; Mehrabian & Russell, 1974; Luarn et al., 2025)."
+      },
+      cred: {
+        tag: "Variable Independiente • Estímulo (S)",
+        title: "2. Modelo de Credibilidad de la Fuente",
+        body: "La eficacia persuasiva depende de tres dimensiones percibidas en el deportista: Experticia (conocimiento y habilidad en su disciplina), Confiabilidad (honestidad y transparencia) y Similitud (estilos de vida y valores compartidos) (Ohanian, 1990; Djafarova & Trofimenko, 2019; Luarn et al., 2025)."
+      },
+      rps: {
+        tag: "Variable Moderadora • H7 (a,b,c)",
+        title: "3. Teoría de la Relación Parasocial",
+        body: "Vínculo socioemocional unilateral e ilusorio donde el seguidor percibe cercanía amistosa e identificación grupal mediante la exposición continua en redes sociales, actuando como amplificador emocional entre la credibilidad y el organismo (Horton & Wohl, 1956; Bi & Zhang, 2022; Yuan & Lou, 2020)."
+      },
+      trust: {
+        tag: "Mecanismo Mediador • Organismo (O)",
+        title: "4. Teoría de la Transferencia de Confianza",
+        body: "Diferencia la confianza cognitiva/racional de la confianza afectiva (lazos emocionales, apertura e intuición), explicando cómo la seguridad percibida en el influencer se transfiere hacia sus recomendaciones reduciendo el riesgo de compra (Gong et al., 2020; Chatterjee et al., 2026)."
+      }
+    };
+
+    function showTheoryPopover(event, theoryId) {
+      const data = theoryDefinitions[theoryId];
+      const pop = document.getElementById('theoryHoverPopover');
+      if (!data || !pop) return;
+
+      document.getElementById('thTag').textContent = data.tag;
+      document.getElementById('thTitle').textContent = data.title;
+      document.getElementById('thBody').textContent = data.body;
+      pop.classList.add('visible');
+      moveTheoryPopover(event);
+    }
+
+    function moveTheoryPopover(event) {
+      const pop = document.getElementById('theoryHoverPopover');
+      if (!pop || !pop.classList.contains('visible')) return;
+
+      const pad = 14;
+      const popW = pop.offsetWidth || 340;
+      const popH = pop.offsetHeight || 140;
+      let left = event.clientX + 14;
+      let top = event.clientY + 14;
+
+      if (left + popW + pad > window.innerWidth) {
+        left = Math.max(pad, event.clientX - popW - 14);
+      }
+      if (top + popH + pad > window.innerHeight) {
+        top = Math.max(pad, event.clientY - popH - 14);
+      }
+
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+
+    function hideTheoryPopover() {
+      const pop = document.getElementById('theoryHoverPopover');
+      if (pop) pop.classList.remove('visible');
+    }
+
+    function selectTheoryCard(cardEl, focusKey) {
+      document.querySelectorAll('.pillar-card').forEach(c => c.classList.remove('active-pillar'));
+      cardEl.classList.add('active-pillar');
+      highlightSor(focusKey);
+    }
+
+    // ========================================================================
+    // 2. DATOS REALES DE TODAS LAS ESCALAS Y DIMENSIONES (JAMOVI — ANEXO 4)
+    // ========================================================================
+    const dimensionsCatalog = [
+      { id: "global", drawerKey: "global", name: "Global", range: "P1–29", alpha: 0.959, alphaLabel: ".959", color: "#0F172A", sub: false },
+      { id: "cred", drawerKey: "cred", name: "Credib.", range: "P1–P9", alpha: 0.874, alphaLabel: ".874", color: "#E86C1F", sub: false },
+      { id: "cred_exp", drawerKey: "cred_exp", name: "Expert.", range: "P1–P3", alpha: 0.874, alphaLabel: "4.16", color: "#F97316", sub: true },
+      { id: "cred_conf", drawerKey: "cred_conf", name: "Confiab.", range: "P4–P6", alpha: 0.874, alphaLabel: "Pilar", color: "#F97316", sub: true },
+      { id: "cred_sim", drawerKey: "cred_sim", name: "Similit.", range: "P7–P9", alpha: 0.874, alphaLabel: "Homof.", color: "#F97316", sub: true },
+      { id: "trust", drawerKey: "trust", name: "Confianza", range: "P13–17", alpha: 0.849, alphaLabel: ".849", color: "#1E293B", sub: false },
+      { id: "rps", drawerKey: "rps", name: "Parasoc.", range: "P23–27", alpha: 0.838, alphaLabel: ".838", color: "#1E293B", sub: false },
+      { id: "att", drawerKey: "att", name: "Actitud", range: "P18–20", alpha: 0.830, alphaLabel: ".830", color: "#1E293B", sub: false },
+      { id: "auth", drawerKey: "auth", name: "Autentic.", range: "P10–12", alpha: 0.761, alphaLabel: ".761", color: "#334155", sub: false },
+      { id: "pi", drawerKey: "pi", name: "Compra", range: "P21–22", alpha: 0.745, alphaLabel: ".745", color: "#E86C1F", sub: false },
+      { id: "gen", drawerKey: "gen", name: "Género", range: "2 Nom.", alpha: 0.0, alphaLabel: "Nom.", color: "#64748B", sub: false }
+    ];
+
+    const jamoviDetailData = {
+      global: {
+        title: "Tablas 1 y 2 • Escala Global (29 ítems)",
+        chip: "α Global = 0.959",
+        oral: "El cuestionario completo alcanzó α = 0.959 (> 0.90). Al reunir 27 ítems Likert de constructos distintos, este valor elevado refleja alta cohesión interna y un 'efecto halo': quienes valoran positivamente al deportista tienden a puntuar alto en las escalas.",
+        rows: [
+          { id: "P1–P3", label: "Credibilidad: Experticia (conocimiento, experiencia, habilidad)", alpha: "0.958", pilar: false },
+          { id: "P4–P6", label: "Credibilidad: Confiabilidad (confiable, honesto, transparente)", alpha: "0.957", pilar: false },
+          { id: "P7", label: "Credibilidad: Pensamiento similar al mío", alpha: "0.956", pilar: true },
+          { id: "P8", label: "Credibilidad: Estilo de vida igual al mío", alpha: "0.958", pilar: false },
+          { id: "P9", label: "Credibilidad: Identificación con estilo de vida o gustos", alpha: "0.956", pilar: true },
+          { id: "P10–12", label: "Autenticidad percibida (pasión, experiencias, auténtico)", alpha: "0.957", pilar: false },
+          { id: "P13–17", label: "Confianza afectiva (apertura, pérdida, instinto P17)", alpha: "0.956", pilar: true },
+          { id: "P18–20", label: "Actitud hacia el influencer (favorable, opinión, agrado)", alpha: "0.956", pilar: true },
+          { id: "P21–22", label: "Intención de compra basada en recomendaciones", alpha: "0.956", pilar: true },
+          { id: "P23–27", label: "Relación parasocial (ansias, amistad, grupo P25)", alpha: "0.956", pilar: true },
+          { id: "Gén_C", label: "Género del consumidor (1 = Hombre, 2 = Mujer)", alpha: "0.961", pilar: false },
+          { id: "Gén_I", label: "Género del influencer deportivo (1 = Hombre, 2 = Mujer)", alpha: "0.960", pilar: false }
+        ]
+      },
+      cred: {
+        title: "Tablas 3 y 4 • Credibilidad de la Fuente (P1–P9)",
+        chip: "α = 0.874",
+        oral: "Credibilidad registró α = 0.874. El ítem P4 ('El influencer deportivo es confiable') es el pilar de la escala: al descartarlo cae a 0.847. En cambio, P8 ('estilo de vida igual al mío', 0.874) es más débil porque los jóvenes admiran al deportista (Experticia = 4.16) sin verse reflejados en su rutina.",
+        rows: [
+          { id: "P1", label: "Experticia: Posee conocimientos de la actividad deportiva", alpha: "0.866", pilar: false },
+          { id: "P2", label: "Experticia: Tiene experiencia sobre el deporte que comunica", alpha: "0.863", pilar: false },
+          { id: "P3", label: "Experticia: El influencer deportivo es hábil en su disciplina", alpha: "0.864", pilar: false },
+          { id: "P4", label: "Confiabilidad: El influencer deportivo es confiable (Pilar)", alpha: "0.847", pilar: true },
+          { id: "P5", label: "Confiabilidad: Es honesto con su audiencia", alpha: "0.858", pilar: false },
+          { id: "P6", label: "Confiabilidad: Se muestra tal cual es, sin pretender perfección", alpha: "0.857", pilar: false },
+          { id: "P7", label: "Similitud: Tiene un pensamiento similar al mío", alpha: "0.855", pilar: false },
+          { id: "P8", label: "Similitud: El estilo de vida del influencer es igual al mío", alpha: "0.874", pilar: false },
+          { id: "P9", label: "Similitud: Me identifico con su estilo de vida o gustos", alpha: "0.854", pilar: false }
+        ]
+      },
+      cred_exp: {
+        title: "Subdimensión Experticia (P1–P3 • Escala Credibilidad α = 0.874)",
+        chip: "Media = 4.16 / 5.0",
+        oral: "La dimensión Experticia alcanzó la media más alta del estudio (4.16), demostrando que los jóvenes de la Generación Z reconocen ampliamente el dominio técnico y experiencia del deportista en su disciplina.",
+        rows: [
+          { id: "P1", label: "El influencer deportivo posee conocimientos de la actividad deportiva que practica y comparte", alpha: "0.866", pilar: false },
+          { id: "P2", label: "El influencer deportivo tiene experiencia sobre el deporte que practica y comunica", alpha: "0.863", pilar: true },
+          { id: "P3", label: "El influencer deportivo es hábil en su disciplina", alpha: "0.864", pilar: false }
+        ]
+      },
+      cred_conf: {
+        title: "Subdimensión Confiabilidad (P4–P6 • Escala Credibilidad α = 0.874)",
+        chip: "Ítem Pilar: P4 (0.847)",
+        oral: "Confiabilidad constituye el núcleo estructural de la credibilidad: eliminar P4 ('El influencer deportivo es confiable') provoca la mayor caída del alfa de la escala (de 0.874 a 0.847).",
+        rows: [
+          { id: "P4", label: "El influencer deportivo es confiable (Ítem pilar)", alpha: "0.847", pilar: true },
+          { id: "P5", label: "El influencer deportivo es honesto con su audiencia", alpha: "0.858", pilar: false },
+          { id: "P6", label: "El influencer deportivo se muestra tal cual como es y no pretende ser perfecto", alpha: "0.857", pilar: false }
+        ]
+      },
+      cred_sim: {
+        title: "Subdimensión Similitud / Homofilia (P7–P9 • Escala Credibilidad α = 0.874)",
+        chip: "Menor Media Descriptiva",
+        oral: "Similitud obtuvo una media más baja: los encuestados admiran al deportista por su rendimiento, pero no sienten que su estilo de vida cotidiano sea igual al suyo (P8 = 0.874).",
+        rows: [
+          { id: "P7", label: "El influencer deportivo tiene un pensamiento similar al mío", alpha: "0.855", pilar: false },
+          { id: "P8", label: "El estilo de vida del influencer deportivo es igual al mío", alpha: "0.874", pilar: false },
+          { id: "P9", label: "Me identifico con el estilo de vida o gustos del influencer deportivo", alpha: "0.854", pilar: true }
+        ]
+      },
+      trust: {
+        title: "Tablas 7 y 8 • Confianza Afectiva (P13–P17)",
+        chip: "α = 0.849",
+        oral: "Confianza Afectiva logró α = 0.849 sin redundancias. El ítem P17 ('Mi instinto me dice que podría confiar en él') es el núcleo estructural (su omisión baja el alfa a 0.802), seguido de P13 (0.805). P14 se conserva por validez de contenido.",
+        rows: [
+          { id: "P13", label: "Puedo compartir libremente ideas, sentimientos y esperanzas", alpha: "0.805", pilar: false },
+          { id: "P14", label: "Puedo hablar de mis dificultades y me escucharía libremente", alpha: "0.850", pilar: false },
+          { id: "P15", label: "Sentiría sensación de pérdida si dejara de crear contenido", alpha: "0.814", pilar: false },
+          { id: "P16", label: "Si compartiera un problema, respondería comprensivamente", alpha: "0.820", pilar: false },
+          { id: "P17", label: "Mi instinto me dice que podría confiar en él (Ítem pilar)", alpha: "0.802", pilar: true }
+        ]
+      },
+      rps: {
+        title: "Tablas 13 y 14 • Relación Parasocial (P23–P27)",
+        chip: "α = 0.838",
+        oral: "Relación Parasocial obtuvo α = 0.838. Destaca P25 ('Cuando veo al influencer deportivo, siento que soy parte de su grupo', α = 0.776 si se descarta) como elemento clave. Descriptivamente, los jóvenes siguen su contenido pero aún no lo perciben como un amigo cercano.",
+        rows: [
+          { id: "P23", label: "Espero con ansias ver el contenido del influencer deportivo", alpha: "0.822", pilar: false },
+          { id: "P24", label: "Si apareciera en otra red o canal, vería el contenido", alpha: "0.809", pilar: false },
+          { id: "P25", label: "Cuando lo veo, siento que soy parte de su grupo (Pilar)", alpha: "0.776", pilar: true },
+          { id: "P26", label: "Me gustaría conocer al influencer deportivo en persona", alpha: "0.829", pilar: false },
+          { id: "P27", label: "Siento cercanía con el influencer como si fuera un amigo", alpha: "0.789", pilar: false }
+        ]
+      },
+      att: {
+        title: "Tablas 9 y 10 • Actitud hacia el Influencer (P18–P20)",
+        chip: "α = 0.830 • Media = 3.91",
+        oral: "Actitud hacia el influencer registró α = 0.830; ningún descarte mejora la escala (P19 es el más sensible: 0.741). Alcanzó una media alta de 3.91, confirmando que valoran positivamente al deportista, aunque en esta muestra la actitud es necesaria mas no suficiente para comprar.",
+        rows: [
+          { id: "P18", label: "Tengo una actitud favorable hacia el influencer deportivo", alpha: "0.800", pilar: false },
+          { id: "P19", label: "Mi opinión sobre este influencer deportivo es buena (Pilar)", alpha: "0.741", pilar: true },
+          { id: "P20", label: "Me gusta este influencer deportivo", alpha: "0.756", pilar: false }
+        ]
+      },
+      auth: {
+        title: "Tablas 5 y 6 • Autenticidad Percibida (P10–P12)",
+        chip: "α = 0.761",
+        oral: "Autenticidad percibida obtuvo un α aceptable de 0.761 (> 0.70). Al constar de 3 ítems unidimensionales (De Araujo et al., 2024), el ítem P12 ('Considero al influencer auténtico') resulta indispensable: su eliminación reduciría el α a 0.597.",
+        rows: [
+          { id: "P10", label: "El influencer deportivo tiene una verdadera pasión por su actividad", alpha: "0.736", pilar: false },
+          { id: "P11", label: "Hace todo lo posible por compartir sus experiencias", alpha: "0.685", pilar: false },
+          { id: "P12", label: "Considero al influencer auténtico (Ítem pilar)", alpha: "0.597", pilar: true }
+        ]
+      },
+      pi: {
+        title: "Tablas 11 y 12 • Intención de Compra (P21–P22)",
+        chip: "α = 0.745 • Media = 2.51",
+        oral: "Intención de Compra registró α = 0.745 (aceptable para una escala de 2 ítems) y obtuvo la media más baja del estudio (2.51), confirmando el hallazgo de Ipsos Perú (< 7% de confianza en recomendaciones de influencers) frente a la alta actitud favorable (3.91).",
+        rows: [
+          { id: "P21", label: "Si tuviera la oportunidad, consideraría comprar un producto recomendado (Pilar)", alpha: "0.583", pilar: true },
+          { id: "P22", label: "Es probable que compre un producto recomendado en un futuro próximo", alpha: "0.605", pilar: false }
+        ]
+      },
+      gen: {
+        title: "Moderadora Nominal • Género (2 Ítems Categóricos)",
+        chip: "Variable Nominal (1 = H, 2 = M)",
+        oral: "Al ser variables categóricas nominales (no escalas Likert), no calculan un Alfa de Cronbach propio (en la escala global elevarían ligeramente el α a 0.961 y 0.960 al descartarse). Se emplean para evaluar el efecto moderador H8 (a, b, c) de la congruencia o diferencia de género entre influencer deportivo y consumidor Gen Z.",
+        rows: [
+          { id: "Gén_C", label: "¿Cuál es tu género? — Género del consumidor (1 = Hombre, 2 = Mujer)", alpha: "0.961 (Global)", pilar: true },
+          { id: "Gén_I", label: "¿Cuál es el género del influencer deportivo que sigues? (1 = Hombre, 2 = Mujer)", alpha: "0.960 (Global)", pilar: true }
+        ]
+      }
+    };
+
+    // Renderizar barras verticales que crecen hacia arriba
+    function renderAllDimensionBars() {
+      const listEl = document.getElementById('dimBarsList');
+      listEl.className = 'vbars-stage';
+      const barsHtml = dimensionsCatalog.map(item => {
+        const heightPct = item.alpha > 0 ? Math.min(100, item.alpha * 100).toFixed(1) : 100;
+        const barBg = item.alpha > 0 ? item.color : 'repeating-linear-gradient(45deg, #CBD5E1, #CBD5E1 5px, #E2E8F0 5px, #E2E8F0 10px)';
+        return `
+          <div class="vbar-col ${item.sub ? 'sub-dim' : ''}"
+               data-dim-id="${item.id}"
+               onclick="selectDimensionRow('${item.id}', '${item.drawerKey}')">
+            <span class="vbar-val">${item.alphaLabel}</span>
+            <div class="vbar-track">
+              <div class="vbar-fill" style="height:${heightPct}%; background:${barBg};"></div>
+            </div>
+            <span class="vbar-name">${item.name}</span>
+            <span class="vbar-items">${item.range}</span>
+          </div>
+        `;
+      }).join('');
+
+      listEl.innerHTML = `<div class="vbars-threshold-line" title="Umbral mínimo aceptable α = 0.70"></div>` + barsHtml;
+    }
+
+    function selectDimensionRow(dimId, drawerKey) {
+      document.querySelectorAll('.vbar-col').forEach(r => {
+        r.classList.toggle('selected', r.dataset.dimId === dimId);
+      });
+
+      const detail = jamoviDetailData[drawerKey] || jamoviDetailData.global;
+      document.getElementById('drawerTitle').textContent = detail.title;
+      document.getElementById('drawerAlphaChip').textContent = detail.chip;
+      document.getElementById('jOralText').textContent = detail.oral;
+
+      document.getElementById('jTableBody').innerHTML = detail.rows.map(r => `
+        <tr class="${r.pilar ? 'pilar-row' : ''}">
+          <td style="font-family:monospace; font-weight:800;">${r.id}</td>
+          <td>${r.label}</td>
+          <td style="font-family:monospace; font-weight:800;">${r.alpha}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderDescriptiveMeansChart() {
+      const container = document.getElementById('descriptiveMeansSvg');
+      const metrics = [
+        { name: "Experticia (Credibilidad)", val: 4.16, color: "#10B981" },
+        { name: "Actitud hacia el Influencer", val: 3.91, color: "#3B82F6" },
+        { name: "Intención de Compra", val: 2.51, color: "#E86C1F" }
+      ];
+
+      const W = 560, H = 80;
+      const labelW = 232, trackW = 262;
+
+      const rowsSvg = metrics.map((m, i) => {
+        const y = 3 + i * 26;
+        const fillW = (m.val / 5.0) * trackW;
+        return `
+          <g>
+            <text x="0" y="${y + 13}" font-size="14" font-weight="700" fill="#F8FAFC">${m.name}</text>
+            <rect x="${labelW}" y="${y + 1}" width="${trackW}" height="15" rx="5" fill="rgba(255,255,255,0.08)"/>
+            <rect x="${labelW}" y="${y + 1}" width="${fillW.toFixed(1)}" height="15" rx="5" fill="${m.color}"/>
+            <text x="${labelW + trackW + 10}" y="${y + 13}" font-size="15" font-weight="800" fill="${m.color}">${m.val.toFixed(2)}</text>
+          </g>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block; height:auto;">
+          ${rowsSvg}
+        </svg>
+      `;
+    }
+
+    // ========================================================================
+    // 4. ALTERNANCIA ENTRE VISTA PÓSTER COMPLETO Y MODO EXPOSICIÓN (1 A 1)
+    // ========================================================================
+    let viewMode = 'poster';
+    let activeSlide = 0;
+    let customZoomScale = null;
+    let currentComputedScale = 1;
+
+    function fitPosterToViewport() {
+      const stage = document.getElementById('posterStage');
+      const canvas = document.getElementById('posterCanvas');
+      const zoomLabel = document.getElementById('zoomLevelLabel');
+      if (!stage || !canvas) return;
+      if (viewMode !== 'poster') {
+        canvas.style.transform = ''; canvas.style.width = ''; canvas.style.height = '';
+        return;
+      }
+      const availW = stage.clientWidth, availH = stage.clientHeight;
+      const DESIGN_H = 1045, MIN_W = 1720;
+      let fitScale = availH / DESIGN_H;
+      if (availW / fitScale < MIN_W) fitScale = availW / MIN_W;
+      const scale = customZoomScale !== null ? customZoomScale : fitScale;
+      currentComputedScale = scale;
+      canvas.style.width = (availW / scale) + 'px';
+      canvas.style.height = (availH / scale) + 'px';
+      canvas.style.transform = `scale(${scale.toFixed(4)})`;
+      if (zoomLabel) zoomLabel.textContent = customZoomScale !== null ? `${Math.round(scale * 100)}%` : 'Ajuste';
+      placeThresholdLine();
+    }
+
+    function placeThresholdLine() {
+      const st = document.getElementById('dimBarsList');
+      if (!st) return;
+      const line = st.querySelector('.vbars-threshold-line');
+      const track = st.querySelector('.vbar-track');
+      if (!line || !track) return;
+      line.style.top = (track.offsetTop + track.offsetHeight * 0.30) + 'px';
+    }
+
+    function adjustPosterZoom(delta) {
+      if (viewMode !== 'poster') switchViewMode('poster');
+      const next = Math.max(0.4, Math.min(2.0, currentComputedScale + delta));
+      customZoomScale = next;
+      fitPosterToViewport();
+    }
+
+    function resetPosterZoom() {
+      customZoomScale = null;
+      fitPosterToViewport();
+    }
+
+    function switchViewMode(mode) {
+      viewMode = mode;
+      const grid = document.getElementById('posterColumns');
+      const controls = document.getElementById('slideNavGroup');
+      const zoomControls = document.getElementById('posterZoomControls');
+      const btnPoster = document.getElementById('btnFullPoster');
+      const btnSlide = document.getElementById('btnSlideView');
+
+      if (mode === 'poster') {
+        document.body.classList.add('poster-fit');
+        grid.classList.remove('slide-view');
+        controls.classList.remove('visible');
+        if (zoomControls) zoomControls.classList.remove('hidden');
+        btnPoster.className = 'btn btn-primary';
+        btnSlide.className = 'btn btn-secondary';
+        document.querySelectorAll('.column-block').forEach(col => col.classList.remove('slide-hidden'));
+        const ms0=document.getElementById('methodStrip'); if(ms0) ms0.style.display='';
+        requestAnimationFrame(fitPosterToViewport);
+      } else {
+        document.body.classList.remove('poster-fit');
+        grid.classList.add('slide-view');
+        controls.classList.add('visible');
+        if (zoomControls) zoomControls.classList.add('hidden');
+        btnPoster.className = 'btn btn-secondary';
+        btnSlide.className = 'btn btn-primary';
+        fitPosterToViewport();
+        refreshSlideDisplay();
+      }
+    }
+
+    function refreshSlideDisplay() {
+      const cols = document.querySelectorAll('.column-block');
+      cols.forEach((col, index) => {
+        col.classList.toggle('slide-hidden', index !== activeSlide);
+      });
+      const ms=document.getElementById('methodStrip'); if(ms) ms.style.display = (viewMode==='slides' && activeSlide!==0) ? 'none' : '';
+      document.getElementById('slideStatus').textContent = `Bloque ${activeSlide + 1} / ${cols.length}`;
+    }
+
+    function stepSlide(delta) {
+      const total = document.querySelectorAll('.column-block').length;
+      activeSlide = (activeSlide + delta + total) % total;
+      refreshSlideDisplay();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (viewMode !== 'slides') return;
+      if (e.key === 'ArrowRight') stepSlide(1);
+      if (e.key === 'ArrowLeft') stepSlide(-1);
+    });
+
+    // ========================================================================
+    // 5. CONTROL DE MODALES
+    // ========================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // Inicialización al cargar el DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      initSavedEvidenceUrls();
+      renderAllDimensionBars();
+      selectDimensionRow('global', 'global');
+            renderEvidenceButtons();
+      fitPosterToViewport();
+      setTimeout(fitPosterToViewport, 80);
+    });
+
+    window.addEventListener('resize', fitPosterToViewport);
+
+    // Soporte de rueda del mouse con Ctrl/Cmd para hacer zoom fluido sin romper el diseño
+    document.getElementById('posterStage').addEventListener('wheel', (e) => {
+      if (viewMode === 'poster' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        adjustPosterZoom(e.deltaY < 0 ? 0.1 : -0.1);
+      }
+    }, { passive: false });
+  </script>
+</body>
+</html>
